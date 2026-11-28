@@ -4,7 +4,7 @@ summary: From a simple sketch to an Escher-inspired garage mural in about a week
 kind: Physical craft
 tags:
   - art
-featured: true
+featured: false
 draft: false
 cover: /content/other-things/mural/mural.jpg
 ---

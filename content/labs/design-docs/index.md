@@ -7,7 +7,7 @@ kind: Working method
 tags:
   - design
   - process
-featured: true
+featured: false
 draft: false
 cover: /content/projects/design-docs/screen-shot-2020-09-28-at-9.27.07-pm.png
 date: '2018-01-01'

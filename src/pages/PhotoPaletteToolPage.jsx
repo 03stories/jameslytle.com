@@ -8,6 +8,7 @@ const DEFAULT_SWATCHES = 8;
 const MIN_SWATCHES = 3;
 const MAX_SWATCHES = 14;
 const MARKER_SIZE = 26;
+const COPY_CONFIRMATION_MS = 2500;
 
 const THEME_VAR_USAGE = [
   { variable: '--color-bg', source: 'color-bg', affects: 'utility background and canvas' },
@@ -196,6 +197,7 @@ export default function PhotoPaletteToolPage() {
   const [palette, setPalette] = useState([]);
   const [copyMode, setCopyMode] = useState('cssVars');
   const [copyStatus, setCopyStatus] = useState('');
+  const [copiedSwatch, setCopiedSwatch] = useState(null);
   const [imageLabel, setImageLabel] = useState('Default image');
   const [loadedImage, setLoadedImage] = useState(null);
   const [dragMarkerId, setDragMarkerId] = useState(null);
@@ -234,6 +236,13 @@ export default function PhotoPaletteToolPage() {
   const copyValue = useMemo(() => buildCopyOutput(palette, copyMode), [palette, copyMode]);
   const themePreview = useMemo(() => createThemeFromPalette(palette), [palette]);
 
+  useEffect(() => {
+    if (!copiedSwatch) return;
+
+    const timeout = window.setTimeout(() => setCopiedSwatch(null), COPY_CONFIRMATION_MS);
+    return () => window.clearTimeout(timeout);
+  }, [copiedSwatch]);
+
   async function onCopyAll() {
     try {
       await copyText(copyValue);
@@ -243,13 +252,13 @@ export default function PhotoPaletteToolPage() {
     }
   }
 
-  async function onCopySingle(color, index) {
-    const value = colorFormats(color, index)[copyMode] ?? colorFormats(color, index).hex;
-
+  async function onCopySingle(value, index) {
     try {
       await copyText(value);
-      setCopyStatus(`Copied color ${index + 1}.`);
+      setCopyStatus('');
+      setCopiedSwatch({ index, value });
     } catch {
+      setCopiedSwatch(null);
       setCopyStatus('Could not copy automatically.');
     }
   }
@@ -450,31 +459,36 @@ export default function PhotoPaletteToolPage() {
             Copy full palette
           </button>
 
-          {copyStatus ? <p className="meta">{copyStatus}</p> : null}
-
           <div className="palette-swatches" role="list" aria-label="Extracted palette colors">
             {palette.map((color, index) => {
               const formatted = colorFormats(color, index);
+              const displayValue = formatted[copyMode] ?? formatted.hex;
+              const valueToCopy = copyMode === 'cssVars' ? formatted.cssVar : displayValue;
+              const isCopied = copiedSwatch?.index === index && copiedSwatch.value === valueToCopy;
 
               return (
-                <div key={`${formatted.hex}-${index}`} className="palette-swatch-card" role="listitem">
-                  <div className="palette-swatch-header">
-                    <span className="palette-index">#{index + 1}</span>
-                    <button type="button" onClick={() => onCopySingle(color, index)}>
-                      Copy
-                    </button>
-                  </div>
-                  <div
-                    className="palette-chip"
-                    style={{ backgroundColor: formatted.hex }}
-                    aria-label={`Color ${index + 1}: ${formatted.hex}`}
-                  />
-                  <p>{formatted.hex}</p>
-                  <p className="meta">{formatted.rgb}</p>
+                <div key={index} role="listitem">
+                  <button
+                    className="palette-swatch"
+                    type="button"
+                    aria-label={`Copy color ${index + 1}: ${valueToCopy}`}
+                    title={`Copy ${valueToCopy}`}
+                    onClick={() => onCopySingle(valueToCopy, index)}
+                  >
+                    <span className="palette-chip" style={{ backgroundColor: formatted.hex }} aria-hidden="true" />
+                    <span className="palette-swatch-caption">
+                      <span className="palette-index">{index + 1}</span>
+                      <span className="palette-swatch-value">{displayValue}</span>
+                      <span className={isCopied ? 'palette-copy-check' : 'palette-copy-icon'} aria-hidden="true" />
+                    </span>
+                  </button>
                 </div>
               );
             })}
           </div>
+          <p className={`palette-copy-status${copyStatus ? '' : ' is-visually-hidden'}`} role="status">
+            {copyStatus || (copiedSwatch && `Copied color ${copiedSwatch.index + 1}.`)}
+          </p>
         </div>
       </div>
 
