@@ -559,26 +559,26 @@ After the design is done, comes the best part. Now, it is used as the primary de
 <p>In 2011, the App Store had only been around 3 years. My designer self and engineer brother, Seth Lytle, knew this was an exciting and interesting time for digital products. Apps were the hot new thing in our world. One day I was on the way to his house, and the stewing problem and possible app solution idea bubbled to the surface. It just seemed obvious (and simple) at the time that the artist-buyer gap was a communication problem. Also, phone apps were being released to start to solving bite-sized communication problems more and more each day.</p>
 <p>We knew we had some kind of problem-solution fit in a mobile app, and were excited to start iterating on initial concepts.</p>
 <p><em>Some selected bits of research during those days:</em></p>
-<p><em>Visual styles</em>
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/visual-inspiration.png" alt="visual mood board inspiration"></p>
-<p>At the time the competitive market was entirely made up of websites that primarily represented either high end professional artists only, or mass produced prints.
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/competitors.png" alt="survey of competitor homepages"></p>
+<p><em>Visual styles</em></p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/visual-inspiration.png" alt="visual mood board inspiration"></figure>
+<p>At the time the competitive market was entirely made up of websites that primarily represented either high end professional artists only, or mass produced prints.</p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/competitors.png" alt="survey of competitor homepages"></figure>
 <p>No one was doing anything with a local focus, on real original pieces, from real local artists<a href="#aside"><sup>(1)</sup></a>. We knew pretty quickly, we were faced with need to create a new marketplace -- no small feat.</p>
 <p>We needed an easy tool for artists to capture and share their artwork, and that needed to compliment a great discovery experience for people to find artwork close to them.</p>
 <p><em>First IA sketches</em></p>
-<p><img src="/pr-preview/pr-23/content/projects/finestra-art-app/rough-wire.jpeg" alt="rough-wire"></p>
-<p>Here is one of the first, most basic wireframes:
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/zap-ia-wire1.png" alt="zap-ia-wire1"></p>
-<p><em>And other fun diversions</em>
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-comic.png" alt="localart-comic"></p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/rough-wire.jpeg" alt="rough-wire"></figure>
+<p>Here is one of the first, most basic wireframes:</p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/zap-ia-wire1.png" alt="zap-ia-wire1"></figure>
+<p><em>And other fun diversions</em></p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-comic.png" alt="localart-comic"></figure>
 <p>Ok, back to business.</p>
 <p>After translating early views into basic prototypes, we had enough to start getting feedback on the basic idea. This process was highly iterative and consisted of talking to artists as we started to design/develop the first proof of concept app.</p>
 <p>In retrospect, a lesson I learned here is that we should spent <em>considerably</em> more time on in-depth conversations with the other half of this marketplace: the potential buyers. It wasn't that there was a shortage of excited reactions and exclamations of "that's really cool!". Everyone we talked to loved the idea, and ultimately we even got great press from various channels at launch, but I think we didn't pay enough early attention to facilitation of the art exchange experience between buyers and artists<a href="#aside"><sup>(2)</sup></a>.</p>
 <p>As we synthesized feedback, the wireframes rounded out with more features such as search, filtering, mapping, and innovative ways to experience the art.</p>
-<p><em>Search</em>
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-findart-2.png" alt="localart-findart-2"></p>
-<p><em>Filter</em>
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-findart-1.png" alt="localart-findart-1"></p>
+<p><em>Search</em></p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-findart-2.png" alt="localart-findart-2"></figure>
+<p><em>Filter</em></p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-findart-1.png" alt="localart-findart-1"></figure>
 <p><em>View Artwork</em>
 <img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-artwork-2.png" alt="localart-artwork-2"></p>
 <p>We wanted our audience to experience new ways of making a connection with the art. There are two primary innovations we developed around this.</p>
@@ -595,8 +595,8 @@ After the design is done, comes the best part. Now, it is used as the primary de
 <img src="/pr-preview/pr-23/content/projects/finestra-art-app/localart-record.png" alt="localart-record"></p>
 <p>Next, let's jump ahead to post-launch.</p>
 <h2>Final Design &amp; Marketing</h2>
-<p>If you had visited finestraartapp.com on <a href="https://web.archive.org/web/20180527075941/http://finestraartapp.com/" target="_blank" rel="noopener noreferrer">May 17, 2018</a>, courtesy of WayBack machine, it would have looked like this:
-<img src="/pr-preview/pr-23/content/projects/finestra-art-app/finestra-web-home-2018.gif" alt="WayBack Machine, www.finestraartapp.com. I did most all the design and development on this."></p>
+<p>If you had visited finestraartapp.com on <a href="https://web.archive.org/web/20180527075941/http://finestraartapp.com/" target="_blank" rel="noopener noreferrer">May 17, 2018</a>, courtesy of WayBack machine, it would have looked like this:</p>
+<figure class="finestra-wide-image"><img src="/pr-preview/pr-23/content/projects/finestra-art-app/finestra-web-home-2018.gif" alt="WayBack Machine, www.finestraartapp.com. I did most all the design and development on this."></figure>
 <p>Here is the promo video I produced and edited.</p>
 <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/61433410?byline=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen=""></iframe></div>
 <p>Selected screens from the early app show how we explored artwork discovery, seeing a piece on your own wall, and learning about the artist.</p>
