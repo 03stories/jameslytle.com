@@ -62,14 +62,13 @@ export default function ResumePage() {
           <a className="portfolio-text-link" href={`${import.meta.env.BASE_URL}resume.pdf`}>Current PDF</a>
           <button className="portfolio-text-link resume-lock" onClick={lock}>Lock</button>
         </div>
-        <p className="resume-review-note">Working draft · Review role history and dates before replacing the downloadable PDF.</p>
       </div>
       <article className="resume-document" aria-labelledby="resume-name">
         <header className="resume-document-header">
           <h2 id="resume-name">James Lytle</h2>
           <p className="resume-positioning">Design Engineer &amp; Product Design Leader</p>
-          <div className="resume-contact"><a href="https://jameslytle.com">jameslytle.com</a><a href="mailto:jameslytle@hey.com">jameslytle@hey.com</a><a href="https://www.linkedin.com/in/jameslytle/">LinkedIn</a><a href="https://github.com/03stories">GitHub</a></div>
-          <p className="resume-summary">I connect product strategy, interaction design, production code, and AI behavior to make complex products useful. I lead work from problem framing through shipped experiences, pairing design leadership with hands-on prototyping and frontend implementation.</p>
+          <div className="resume-contact"><a href="https://jameslytle.com">https://jameslytle.com</a><a href="mailto:jameslytle@hey.com">jameslytle@hey.com</a><a href="https://www.linkedin.com/in/jameslytle/">https://www.linkedin.com/in/jameslytle/</a><a href="https://github.com/03stories">https://github.com/03stories</a></div>
+          <p className="resume-summary">I design and build B2B software that simplifies complex, multi-step workflows. I lead product design from discovery through frontend implementation, with experience in design systems, data visualization, and AI-enabled workflows.</p>
         </header>
         <section className="resume-section" aria-labelledby="resume-experience">
           <h3 id="resume-experience">Experience</h3>
@@ -77,16 +76,16 @@ export default function ResumePage() {
             <div className="resume-job-heading"><h4>Juice Analytics</h4><span>August 2009–Present</span></div>
             <p className="resume-role">Design Engineer &amp; Product Lead · Current role</p>
             <ul>
-              <li>Originated Forward, a customer-impact storytelling product; led product direction, recipient experience, and implementation from concept through MVP and the first paid production release.</li>
-              <li>Built Forward’s frontend, narrative AI skill, and generation pipeline, partnering with engineers on backend services and production testing.</li>
+              <li>Led Forward, a customer-impact storytelling product, from concept to its first paid production release.</li>
+              <li>Built Forward’s frontend and generation pipeline. Partnered with engineering on backend and QA.</li>
               <li>Delivered 9,772 personalized narratives in the first production release. Among 1,448 opened narratives, 60% reached the end; 83% of finishers asked to receive the experience again.</li>
-              <li>Designed a governed narrative workflow: AI supports exploration, while human-approved templates and deterministic conditions control production output.</li>
-              <li>Led Juicebox’s evolution from a low-code platform toward visual authoring; designed reusable interaction and configuration systems, built working prototypes, and shipped targeted frontend improvements.</li>
+              <li>Built a Claude Skill with MCP so teammates can create, revise, and share Forward narratives without a code deployment. It sees weekly team use and improved through recurring user feedback.</li>
+              <li>Led Juicebox’s visual authoring workflows and design system. Redesigned report filtering around shared components while preserving existing reports, prototyped interaction states in Figma, and shipped frontend improvements.</li>
             </ul>
             <p className="resume-role">Earlier roles · Senior Product Designer / Product Designer / UI Design Lead</p>
             <ul>
               <li>Led UX research from discovery through feature definition; hired, mentored, and managed design staff.</li>
-              <li>Led design for Slice and client data applications, combining visualization design, product strategy, client collaboration, and prototyping.</li>
+              <li>Led design for Slice and client reporting applications, including data visualization and prototyping.</li>
               <li>Designed and facilitated data storytelling workshops for audiences of 10–150 participants.</li>
             </ul>
           </div>
@@ -100,8 +99,13 @@ export default function ResumePage() {
             <p>Brand and print design, web design and development, video production, and motion graphics.</p>
           </div>
         </section>
-        <section className="resume-section" aria-labelledby="resume-capabilities"><h3 id="resume-capabilities">Capabilities</h3><p>Product strategy · Design leadership &amp; mentoring · Interaction design · UX research · Data visualization &amp; storytelling · Frontend development · AI design &amp; development · Rapid prototyping</p><p className="resume-tools">React · JavaScript · HTML &amp; CSS · Tailwind · Figma · GitHub</p></section>
+        <section className="resume-section" aria-labelledby="resume-capabilities"><h3 id="resume-capabilities">Capabilities</h3><p>Product strategy · Workflow design · Design systems · Design leadership &amp; mentoring · Interaction design · UX research · Data visualization &amp; storytelling · Frontend development · AI design &amp; development · Rapid prototyping</p><p className="resume-tools">React · JavaScript · HTML &amp; CSS · Tailwind · Figma · GitHub · Claude · Model Context Protocol (MCP)</p></section>
         <section className="resume-section" aria-labelledby="resume-community"><h3 id="resume-community">Community &amp; education</h3><p><strong>OpenIDEO Atlanta Chapter · 2015–2020</strong> — Organized community design workshops and facilitated a one-day design jam with 75 participants.</p><p><strong>Georgia Institute of Technology · 2005</strong> — B.S. in Industrial and Product Design.</p></section>
+        <div className="resume-contact">
+          <a href="https://jameslytle.com/projects/forward/">https://jameslytle.com/projects/forward/</a>
+          <a href="https://jameslytle.com/projects/juicebox/">https://jameslytle.com/projects/juicebox/</a>
+          <a href="https://jameslytle.com/projects/forward-narrative-skill/">https://jameslytle.com/projects/forward-narrative-skill/</a>
+        </div>
       </article>
       <style>{`@page { size: ${paper === 'a4' ? 'A4' : 'letter'}; margin: 12mm; }`}</style>
     </section>
