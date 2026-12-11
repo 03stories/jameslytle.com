@@ -52,10 +52,12 @@ We knew we had some kind of problem-solution fit in a mobile app, and were excit
 *Some selected bits of research during those days:*
 
 *Visual styles*
-![visual mood board inspiration](./visual-inspiration.png)
 
-At the time the competitive market was entirely made up of websites that primarily represented either high end professional artists only, or mass produced prints. 
-![survey of competitor homepages](./competitors.png)
+<figure class="finestra-wide-image"><img src="./visual-inspiration.png" alt="visual mood board inspiration"></figure>
+
+At the time the competitive market was entirely made up of websites that primarily represented either high end professional artists only, or mass produced prints.
+
+<figure class="finestra-wide-image"><img src="./competitors.png" alt="survey of competitor homepages"></figure>
 
 No one was doing anything with a local focus, on real original pieces, from real local artists<a href="#aside"><sup>(1)</sup></a>. We knew pretty quickly, we were faced with need to create a new marketplace -- no small feat. 
 
@@ -63,13 +65,15 @@ We needed an easy tool for artists to capture and share their artwork, and that 
 
 *First IA sketches*
 
-![rough-wire](./rough-wire.jpeg)
+<figure class="finestra-wide-image"><img src="./rough-wire.jpeg" alt="rough-wire"></figure>
 
 Here is one of the first, most basic wireframes:
-![zap-ia-wire1](./zap-ia-wire1.png)
+
+<figure class="finestra-wide-image"><img src="./zap-ia-wire1.png" alt="zap-ia-wire1"></figure>
 
 *And other fun diversions*
-![localart-comic](./localart-comic.png)
+
+<figure class="finestra-wide-image"><img src="./localart-comic.png" alt="localart-comic"></figure>
 
 Ok, back to business. 
 
@@ -80,10 +84,12 @@ In retrospect, a lesson I learned here is that we should spent *considerably* mo
 As we synthesized feedback, the wireframes rounded out with more features such as search, filtering, mapping, and innovative ways to experience the art. 
 
 *Search*
-![localart-findart-2](./localart-findart-2.png)
+
+<figure class="finestra-wide-image"><img src="./localart-findart-2.png" alt="localart-findart-2"></figure>
 
 *Filter*
-![localart-findart-1](./localart-findart-1.png)
+
+<figure class="finestra-wide-image"><img src="./localart-findart-1.png" alt="localart-findart-1"></figure>
 
 *View Artwork*
 ![localart-artwork-2](./localart-artwork-2.png)
@@ -108,7 +114,8 @@ Next, let's jump ahead to post-launch.
 ## Final Design & Marketing
 
 If you had visited finestraartapp.com on [May 17, 2018](https://web.archive.org/web/20180527075941/http://finestraartapp.com/), courtesy of WayBack machine, it would have looked like this:
-![WayBack Machine, www.finestraartapp.com. I did most all the design and development on this.](./finestra-web-home-2018.gif)
+
+<figure class="finestra-wide-image"><img src="./finestra-web-home-2018.gif" alt="WayBack Machine, www.finestraartapp.com. I did most all the design and development on this."></figure>
 
 Here is the promo video I produced and edited. 
 <div style="padding:56.25% 0 0 0;position:relative;"><iframe src="https://player.vimeo.com/video/61433410?byline=0" style="position:absolute;top:0;left:0;width:100%;height:100%;" frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe></div>

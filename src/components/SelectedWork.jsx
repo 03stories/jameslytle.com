@@ -36,7 +36,7 @@ export default function SelectedWork({ surface = 'home' }) {
         <h2 className="portfolio-work-heading" id="selected-work-heading">Selected work</h2>
         {included('forward') && (<article className="portfolio-project portfolio-project-forward">
           <div className="portfolio-project-copy">
-            <h3>Forward</h3>
+            <h3><Link to="/projects/forward">Forward</Link></h3>
             <p className="portfolio-role">Role: Product originator, design and implementation lead</p>
             <p className="portfolio-project-lede">Turns customer data into personalized, mobile-first narratives at scale.</p>
             <p>
@@ -55,7 +55,7 @@ export default function SelectedWork({ surface = 'home' }) {
 
         {included('juicebox') && (<article className="portfolio-project portfolio-project-juicebox">
           <div className="portfolio-project-copy">
-            <h3>Juicebox</h3>
+            <h3><Link to="/projects/juicebox">Juicebox</Link></h3>
             <p className="portfolio-role">Role: Product design lead</p>
             <p className="portfolio-project-lede">A data platform for exploring and presenting data stories.</p>
             <p>
@@ -77,7 +77,7 @@ export default function SelectedWork({ surface = 'home' }) {
 
         {included('forward-narrative-skill') && (<article className="portfolio-project portfolio-project-skill">
           <div className="portfolio-project-copy">
-            <h3>Forward Narrative Skill</h3>
+            <h3><Link to="/projects/forward-narrative-skill">Forward Narrative Skill</Link></h3>
             <p className="portfolio-role">Role: AI product system, design and implementation lead</p>
             <p className="portfolio-project-lede">Turn one person’s narrative expertise into a team capability.</p>
             <p>
@@ -97,7 +97,7 @@ export default function SelectedWork({ surface = 'home' }) {
         {additional.map((project) => (
           <article className="portfolio-project" key={project.slug}>
             <div className="portfolio-project-copy">
-              <h3>{project.title}</h3>
+              <h3><Link to={`/projects/${project.slug}`}>{project.title}</Link></h3>
               <p className="portfolio-role">{project.client}</p>
               <p>{project.headline}</p>
               <Link className="portfolio-text-link" to={`/projects/${project.slug}`}>View project <MaterialIcon name="chevron_right" /></Link>
@@ -109,7 +109,7 @@ export default function SelectedWork({ surface = 'home' }) {
         {included('finestra-art-app') && (<section className="portfolio-history" aria-labelledby="history-heading">
           <div className="portfolio-history-copy">
             <p className="portfolio-history-label"><MaterialIcon name="inventory_2" /> From the archive · 2012–2015</p>
-            <h2 id="history-heading">Finestra Art App</h2>
+            <h2 id="history-heading"><Link to="/projects/finestra-art-app">Finestra Art App</Link></h2>
             <p>
               My brother and I built a marketplace for local artists and buyers. I led product design and the marketing
               site; he led iOS engineering. An honest record of the attempt, what I learned, and what I’d do differently today.

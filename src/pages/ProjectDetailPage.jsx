@@ -32,7 +32,7 @@ export default function ProjectDetailPage() {
   const name = (entry) => entry.slug === 'forward' ? 'Forward' : entry.slug === 'forward-narrative-skill' ? 'Forward Narrative Skill' : entry.title;
 
   return (
-    <article className="portfolio-page case-study">
+    <article className="portfolio-page case-study" data-project={slug}>
       <header className="case-study-opening">
         <Link className="portfolio-text-link" to="/projects"><MaterialIcon name="chevron_right" /> All projects</Link>
         {slug === 'finestra-art-app' && <p className="case-study-archive"><MaterialIcon name="inventory_2" /> From the archive · 2012–2015</p>}

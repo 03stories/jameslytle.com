@@ -61,7 +61,7 @@ export default function OtherThingsPage() {
       </li>)}</ul>
     </section>}
     <section className="lab-archive" aria-labelledby="archive-heading">
-      <div className="lab-section-heading"><h3 id="archive-heading">The archive</h3><p>Newest first. Older work keeps its place.</p></div>
+      <h3 id="archive-heading">The archive</h3>
       <p className="lab-result-count" role="status">{visible.length} {visible.length === 1 ? 'entry' : 'entries'}</p>
       <ul className="lab-archive-list">{visible.map(entry => <li key={entry.slug}>
         <LabEntryLink entry={entry} />
