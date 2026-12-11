@@ -366,11 +366,12 @@ select:focus-visible {
   min-height: 44px;
   align-content: center;
   color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
+  text-decoration: none;
 }
-.portfolio-work :is(.portfolio-project-copy h3, .portfolio-history h2) > a:hover { color: var(--portfolio-accent-hover); }
+.portfolio-work :is(.portfolio-project-copy h3, .portfolio-history h2) > a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .portfolio-role { color: var(--portfolio-muted); font-size: calc(var(--portfolio-body-size) * 0.8889); line-height: 1.55; font-weight: 400; margin-bottom: 1.5rem; }
 .portfolio-project-copy > p:not(.portfolio-role) { max-width: 40ch; font-size: calc(var(--portfolio-body-size) * 1); line-height: 1.75; font-weight: 400; }
 .portfolio-project-copy .portfolio-project-lede { font-size: clamp(1.25rem, 1.75vw, 1.5rem); line-height: 1.45; font-weight: 400; letter-spacing: -0.015em; }
@@ -888,7 +889,16 @@ select:focus-visible {
 .case-study:not(.lab-artifact) .case-study-prose p:has(> img) { grid-column: wide-start / wide-end; }
 .case-study:not(.lab-artifact) .case-study-prose img { width: 100%; }
 .case-study[data-project="finestra-art-app"] .case-study-prose p:has(> img) { grid-column: text-start / text-end; }
-.case-study[data-project="finestra-art-app"] .case-study-prose img { width: auto; max-height: 36rem; }
+.case-study[data-project="finestra-art-app"] .case-study-prose p img {
+  width: auto;
+  max-height: 48rem;
+  margin-inline: auto;
+}
+.case-study-prose > .finestra-wide-image {
+  width: min(100%, calc(var(--portfolio-reading-width) * 1.1));
+  margin: 0 auto 1.5rem;
+  overflow: visible;
+}
 .lab-gallery, .lab-artifact .palette-tool { grid-column: wide-start / wide-end; width: 100%; max-width: none; }
 .lab-gallery img { margin-inline: 0; }
 [data-layout-guides=true] .case-study::before { content: ''; position: absolute; inset-block: 0; left: 50%; transform: translateX(-50%); width: min(100%, var(--portfolio-reading-width)); border-inline: 1px dashed #008b80; pointer-events: none; }
