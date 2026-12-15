@@ -423,12 +423,11 @@ select:focus-visible {
   color: var(--lab-ink);
 }
 .home-lab-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   column-gap: 0.75rem;
-  padding-bottom: 0.375rem;
+  padding-bottom: 0.625rem;
   border-bottom: 1px solid var(--lab-line);
 }
 .home-lab-header h2 {
@@ -438,8 +437,16 @@ select:focus-visible {
   line-height: 1.25;
   letter-spacing: -0.02em;
 }
+.home-lab-tagline {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--lab-muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
 .home-lab-header .portfolio-text-link {
   --lab-atmosphere-opacity: 0.55;
+  grid-area: 1 / 2;
   color: var(--lab-accent);
   font-size: 0.8125rem;
 }
