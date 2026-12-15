@@ -15,6 +15,10 @@ My wife and I still want to make a physical nativity scene out of things we make
 
 I made the first version in Codex, entirely on my phone while I was out for a walk. I spent probably ten minutes total thinking through it, then cast it to the TV. From there I could keep tinkering and just refresh the page. The scene changes with local daylight and weather, and you can skip ahead on the Advent timeline to see Bethlehem fill out as Christmas approaches.
 
+![The December 24 preview, with Mary and Joseph at the stable and shepherds and sheep in the foreground.](./advent-december-24.webp)
+
+*December 24 in the Advent preview, one night until Christmas.*
+
 Since I was trying out Astra on this, I wanted to play with the music. The first pass had a few sound effects, so I asked for something I could leave on in the background. What came back sounded like a little lo-fi track: soft electric piano, bass, and a lazy beat. I liked it enough to ask where it came from. Turns out Astra had made the sounds from scratch in Python with NumPy and SciPy.
 
 Here’s a simplified example of that piano sound: one sine wave bends another, and the note fades like a key you’ve just struck.
