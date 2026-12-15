@@ -58,7 +58,7 @@ Allowed levels: Not assessed, Blocked, Skeleton, Evidence-ready, Draft-ready, Pr
 
 ## Latest work — 2026-12-15
 
-- Added a Home preview between Selected Work and contact. It shows the newest pinned Lab entry and the two newest remaining published entries, with their existing covers and summaries.
+- Added a compact, dark Home preview between Selected Work and contact. It shows the newest pinned Lab entry with its cover and summary, plus the two newest remaining published entries. The archive link reuses the Lab navigation’s animation on hover and keyboard focus.
 
 ## 2026-11-19
 

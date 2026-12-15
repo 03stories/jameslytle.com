@@ -70,17 +70,17 @@
     animation: lab-bubble-float var(--period, 4.6s) linear var(--phase, -1.3s) infinite var(--lab-motion, paused);
   }
 
-  .lab-nav-link:is(.active, :focus-visible) .lab-nav-atmosphere {
+  .lab-atmosphere-trigger:is(.active, :focus-visible) .lab-nav-atmosphere {
     --lab-motion: running;
-    opacity: 1;
+    opacity: var(--lab-atmosphere-opacity, 1);
     transition: opacity 720ms ease-in-out;
   }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .lab-nav-link:hover .lab-nav-atmosphere {
+  .lab-atmosphere-trigger:hover .lab-nav-atmosphere {
     --lab-motion: running;
-    opacity: 1;
+    opacity: var(--lab-atmosphere-opacity, 1);
     transition: opacity 720ms ease-in-out;
   }
 }
