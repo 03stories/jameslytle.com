@@ -1,6 +1,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { labDescription } from '../src/content/labDescription.js';
 
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -91,7 +92,7 @@ async function main() {
   const absolute = route => new URL(withBase(route), origin).href;
   const xml = value => String(value).replace(/[<>&"']/g, character => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[character]));
   const items = labs.map(entry => `<item><title>${xml(entry.title)}</title><link>${xml(absolute(`/other-things/${entry.slug}`))}</link><guid>${xml(absolute(`/other-things/${entry.slug}`))}</guid><description>${xml(entry.summary)}</description>${entry.date ? `<pubDate>${new Date(entry.date).toUTCString()}</pubDate>` : ''}</item>`).join('');
-  await writeFile(path.join(DIST_DIR, 'lab.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>James Lytle — Lab</title><link>${xml(absolute('/other-things'))}</link><description>Things I’m making, trying, and figuring out.</description>${items}</channel></rss>`);
+  await writeFile(path.join(DIST_DIR, 'lab.xml'), `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>James Lytle — Lab</title><link>${xml(absolute('/other-things'))}</link><description>${xml(labDescription)}</description>${items}</channel></rss>`);
 
   await rm(DIST_SERVER_DIR, { recursive: true, force: true });
   console.log(`Prerendered ${routes.length} routes.`);

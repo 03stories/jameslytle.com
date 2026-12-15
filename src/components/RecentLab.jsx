@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { labDescription } from '../content/labDescription.js';
 import entries from '../content/labs.json';
 import { formatMonthLabel } from '../utils/formatDate';
 import LabAtmosphere from './LabAtmosphere';
@@ -36,7 +37,7 @@ export default function RecentLab() {
     <section className="home-lab" aria-labelledby="home-lab-heading">
       <header className="home-lab-header">
         <h2 id="home-lab-heading">From the Lab</h2>
-        <p className="home-lab-tagline">Things I’m making, trying, and figuring out</p>
+        <p className="home-lab-tagline">{labDescription}</p>
         <Link className="portfolio-text-link lab-atmosphere-trigger" to="/other-things">
           Explore the Lab
           <span className="lab-nav-label">
