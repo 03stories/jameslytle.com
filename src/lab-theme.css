@@ -1,5 +1,11 @@
 :root {
   --lab-canvas: #111918;
+  --lab-glow: #1d2b28;
+  --lab-ink: #edf4f1;
+  --lab-muted: #aebfba;
+  --lab-accent: #9ce4ca;
+  --lab-line: #354945;
+  --lab-image-border: #465c56;
   --lab-switch-canvas: #858988;
 }
 
@@ -39,7 +45,7 @@ body:has(.app-shell[data-lab-switch="pressed"]) {
   pointer-events: none;
   background:
     radial-gradient(circle, rgb(174 191 186 / 15%) .7px, transparent 1px) 0 0 / 22px 22px,
-    radial-gradient(ellipse at 50% 0%, #1d2b28, transparent 72%);
+    radial-gradient(ellipse at 50% 0%, var(--lab-glow), transparent 72%);
 }
 
 .portfolio-shell .site-header .header-resume-link {

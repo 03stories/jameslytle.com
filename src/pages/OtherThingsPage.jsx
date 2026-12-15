@@ -1,4 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
+import { labDescription } from '../content/labDescription.js';
 import entries from '../content/labs.json';
 import { formatMonthLabel } from '../utils/formatDate';
 import MaterialIcon from '../components/MaterialIcon';
@@ -44,7 +45,7 @@ export default function OtherThingsPage() {
   return <section className="portfolio-page lab-page" aria-labelledby="lab-heading">
     <header className="portfolio-opening">
       <h2 id="lab-heading">Lab</h2>
-      <p>Things I’m making, trying, and figuring out. Small tools, creative experiments, and notes from the process.</p>
+      <p>{labDescription}</p>
       <div className="lab-filters" role="group" aria-label="Filter Lab posts by topic">
         <button type="button" aria-pressed={selected.size === 0} onClick={() => updateTags([])}><span className="lab-badge">All</span></button>
         {tags.map(tag => <button type="button" key={tag} aria-pressed={selected.has(tag)} onClick={() => toggleTag(tag)}><span className="lab-badge">{tag}</span></button>)}

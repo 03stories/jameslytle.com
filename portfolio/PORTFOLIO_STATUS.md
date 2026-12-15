@@ -1,6 +1,6 @@
 # Portfolio Status
 
-Last updated: 2026-11-19
+Last updated: 2026-12-15
 
 ## V1 goal
 
@@ -56,7 +56,11 @@ Allowed levels: Not assessed, Blocked, Skeleton, Evidence-ready, Draft-ready, Pr
 
 - None prevent narrative drafting; documented asset and verification gaps remain bounded.
 
-## Latest work — 2026-11-19
+## Latest work — 2026-12-15
+
+- Added a compact, dark Home preview between Selected Work and contact. It shows the newest pinned Lab entry with its cover and summary, plus the two newest remaining published entries. The archive link reuses the Lab navigation’s animation on hover and keyboard focus.
+
+## 2026-11-19
 
 - Committed the earlier copy pass, status sweep, voice guide, and source review as `228dd73` on `copy/website-feedback`.
 - Rewrote the Forward Narrative Skill case using the voice guide: opens with the documented publication workflow, uses more natural headings and concrete explanations, and preserves Dispatch/skill ownership, weekly adoption, synthetic visuals, and the absence of precise time-savings metrics. Readiness remains Draft-ready pending James’s review. Production build and accessibility audit passed for 25 prerendered pages after the rewrite.

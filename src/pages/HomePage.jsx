@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import MaterialIcon from '../components/MaterialIcon';
+import RecentLab from '../components/RecentLab';
 import SelectedWork from '../components/SelectedWork';
 
 export default function HomePage() {
@@ -27,6 +28,8 @@ export default function HomePage() {
       </div>
 
       <SelectedWork />
+
+      <RecentLab />
 
       <section className="home-contact" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Let’s chat</h2>

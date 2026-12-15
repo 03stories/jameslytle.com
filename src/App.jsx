@@ -19,13 +19,13 @@ import './lab-theme.css';
 
 const labColors = {
   bg: 'var(--lab-canvas)',
-  ink: '#edf4f1',
-  muted: '#aebfba',
-  accent: '#9ce4ca',
+  ink: 'var(--lab-ink)',
+  muted: 'var(--lab-muted)',
+  accent: 'var(--lab-accent)',
   'accent-hover': '#b9f5e0',
   'action-tint': '#203834',
-  line: '#354945',
-  'image-border': '#465c56'
+  line: 'var(--lab-line)',
+  'image-border': 'var(--lab-image-border)'
 };
 
 const labSwitchColors = {
