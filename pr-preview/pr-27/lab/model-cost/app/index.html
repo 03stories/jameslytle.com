@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model costs · James Lytle’s Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ef5024' d='M1 35V23h9v12zm14 0V14h9v21zm14 0V4h9v31z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <h1><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="#ef5024" d="M1 35V23h9v12zm14 0V14h9v21zm14 0V4h9v31z"/></svg>Model costs</h1>
+  <button id="help">How it works <span>?</span></button>
+</header>
+<section aria-labelledby="work">
+<h2 id="work">What are you making?</h2>
+<div id="tasks"></div>
+<div id="config">
+  <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h10l5 5v4M13 4v5h5M3 4v17h8m1-4h10m-4-4 4 4-4 4"/></svg>Input <select id="input"></select></label>
+  <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4H11L6 9v4m5-9v5H6m15-5v17h-8m-1-4H2m4-4-4 4 4 4"/></svg>Output <select id="output"></select></label>
+  <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6"/></svg>Reused input <select id="cached"></select></label>
+  <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Quantity <select id="quantity"></select></label>
+</div>
+<p id="budget"></p>
+</section>
+<section aria-labelledby="estimate">
+<div class="toolbar">
+<h2 id="estimate">Estimated cost</h2>
+<div id="views"><button aria-pressed="true">Generations</button><button aria-pressed="false">All models</button><button aria-pressed="false">Quality</button></div>
+</div>
+<div id="summary" role="status"></div>
+<div id="filters" hidden>
+<input type="search" id="search" placeholder="Find a model or provider" aria-label="Find a model or provider">
+<select id="sort" aria-label="Sort models"><option>Lowest cost</option><option>Highest cost</option><option>Model name</option></select>
+</div>
+<div id="results"></div>
+<p id="note"></p>
+</section>
+<footer><span id="source" role="status">Loading prices…</span><button id="retry" hidden>Refresh prices</button><a href="../">Back to Lab post ↗</a></footer>
+</main>
+<dialog aria-labelledby="about">
+<form method="dialog"><button>Close</button></form>
+<h2 id="about">How it works</h2>
+<p>Each picture sets a sample budget for one task. Tokens are pieces of text. Input is what you send, including previous messages. Output is what the model writes. Code and different languages use different amounts.</p>
+<p>A web app concept allows 20,000 input and 8,000 output tokens across a brief, a first pass at the interface and revisions. These are planning assumptions. Replace them with your own usage.</p>
+<p>Dollar estimates cover API tokens only. We apply standard rates to totals across short requests. Reused input assumes cache hits at the listed discount, or regular input rates if none is listed. Long prompts, cache writes, extra reasoning, tools, hosting and human work can change the bill.</p>
+<p>Generations pairs the two highest versions in selected model lines at today’s listed rates. Gemini 4 has new names, so we pair Argon with 3.8 Flash across tiers. Change either model to compare other releases. These are cross-model differences, not historical price changes.</p>
+<p>Quality uses your own test results. Divide the cost of one attempt by the fraction you would accept to estimate the average cost of a usable result. This assumes similar attempts with the same odds each time.</p>
+<p>Prices from <a href="https://www.llm-prices.com/">LLM Prices</a>. Provider marks from <a href="./icons-license.txt">Lobe Icons</a>.</p>
+</dialog>
+</body>
+</html>
