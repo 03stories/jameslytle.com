@@ -45,10 +45,15 @@
 <select id="sort" aria-label="Sort models"><option>Lowest cost</option><option>Highest cost</option><option>Model name</option></select>
 <label id="groupControl"><input type="checkbox" checked id="group"> Group by vendor</label>
 </div>
-<div id="results"></div>
+<div id="availability">
+  <p id="status" role="status">Loading prices…</p>
+  <button id="retry" hidden>Try again</button>
+</div>
+<div id="results" hidden></div>
 <p id="note"></p>
 </section>
-<footer><div>Pricing data from <a href="https://www.llm-prices.com/">Simon Willison’s LLM pricing calculator</a><br><span id="source" role="status">Loading prices…</span><button id="retry" hidden>Refresh prices</button></div><a href="../">Back to Lab post ↗</a></footer>
+<footer><div>Pricing data provided by <a href="https://www.llm-prices.com/">Simon Willison’s LLM pricing calculator</a>. This is an independent exploration by James Lytle.<br>
+<span id="source"></span><a href="https://www.llm-prices.com/current-v1.json">JSON feed ↗</a></div><a href="../">Back to Lab post ↗</a></footer>
 </main>
 <dialog id="guide" aria-labelledby="about">
 <form method="dialog"><button>Close</button></form>
