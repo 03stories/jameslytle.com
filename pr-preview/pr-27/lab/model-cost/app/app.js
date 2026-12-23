@@ -330,6 +330,11 @@ function render() {
   const cached = input*percent/100
   const price = m => cost(m,input,output,cached)*quantity
   byId('budget').textContent = number(input)+' input tokens ('+number(cached)+' cached) + '+number(output)+' output tokens per task'
+  if (!models.length) {
+    for (const id of ['summary','baselineControl','filters']) byId(id).hidden = true
+    return
+  }
+  byId('summary').hidden = false
   const total = quantity===1?'one task':number(quantity)+' tasks'
   byId('summary').textContent = [
     'USD for '+total+' · '+(byId('baseline').checked?'One scale across providers':'Separate scale per provider'),
@@ -339,7 +344,6 @@ function render() {
   byId('baselineControl').hidden = view!==0
   byId('filters').hidden = view===0
   results.replaceChildren()
-  if (!models.length) return
   if (!view) generations(price)
   else list(price)
   byId('note').textContent = [
@@ -364,29 +368,29 @@ byId('baseline').onchange = render
 
 const endpoint = 'https://www.llm-prices.com/current-v1.json'
 async function loadPrices() {
-  byId('retry').hidden = true
-  for (const url of [endpoint,'./prices.json']) {
-    try {
-      const response = await fetch(url,{signal:AbortSignal.timeout(6000)})
-      if (!response.ok) continue
-      const {prices,updated_at} = await response.json()
-      const rows = prices.filter(m=>typeof m?.id==='string' && typeof m.name==='string'
-        && typeof m.vendor==='string' && !/image/i.test(m.id)
-        && (m.input_cached == null || Number.isFinite(m.input_cached))
-        && !/>\s*\d+k/i.test(m.name) && Number.isFinite(m.input) && Number.isFinite(m.output))
-      if (!rows.length) continue
-      models = [...new Map(rows.map(m=>[m.id,m])).values()]
-      pairs = makePairs()
-      const link = element('a','JSON feed ↗')
-      link.href = endpoint
-      byId('source').replaceChildren(url===endpoint?'Rates dated ':'Offline snapshot · ',updated_at,' · ',link)
-      byId('retry').hidden = url===endpoint
-    } catch { continue }
-    render()
+  const retry = byId('retry')
+  retry.hidden = true
+  byId('status').textContent = 'Loading prices…'
+  try {
+    const response = await fetch(endpoint,{signal:AbortSignal.timeout(8000)})
+    if (!response.ok) throw new Error('Price feed unavailable')
+    const {prices,updated_at} = await response.json()
+    const rows = prices.filter(m=>typeof m?.id==='string' && typeof m.name==='string'
+      && typeof m.vendor==='string' && !/image/i.test(m.id)
+      && (m.input_cached == null || Number.isFinite(m.input_cached))
+      && !/>\s*\d+k/i.test(m.name) && Number.isFinite(m.input) && Number.isFinite(m.output))
+    if (!rows.length) throw new Error('No text rates available')
+    models = [...new Map(rows.map(m=>[m.id,m])).values()]
+    byId('source').textContent = updated_at ? 'Rates dated '+updated_at+' · ' : ''
+  } catch {
+    byId('status').textContent = 'We couldn’t load prices from LLM Prices. Your settings will stay in place while you try again.'
+    retry.hidden = false
     return
   }
-  byId('source').textContent = 'Prices unavailable. Check your connection.'
-  byId('retry').hidden = false
+  pairs = makePairs()
+  byId('availability').hidden = true
+  results.hidden = false
+  render()
 }
 byId('retry').onclick = loadPrices
 const initial = rail.children[3]
