@@ -15,8 +15,14 @@
   <button id="help">How it works <span>?</span></button>
 </header>
 <section aria-labelledby="work">
-<h2 id="work">What are you making?</h2>
-<div id="tasks"></div>
+<div class="toolbar presets">
+  <h2 id="work">What are you making?</h2>
+  <div class="arrows">
+    <button id="back" aria-label="Previous presets" aria-controls="tasks">←</button>
+    <button id="next" aria-label="More presets" aria-controls="tasks">→</button>
+  </div>
+</div>
+<div id="tasks" role="group" aria-labelledby="work"></div>
 <div id="config">
   <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h10l5 5v4M13 4v5h5M3 4v17h8m1-4h10m-4-4 4 4-4 4"/></svg>Input <select id="input"></select></label>
   <label><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4H11L6 9v4m5-9v5H6m15-5v17h-8m-1-4H2m4-4-4 4 4 4"/></svg>Output <select id="output"></select></label>
@@ -34,11 +40,12 @@
 <div id="filters" hidden>
 <input type="search" id="search" placeholder="Find a model or provider" aria-label="Find a model or provider">
 <select id="sort" aria-label="Sort models"><option>Lowest cost</option><option>Highest cost</option><option>Model name</option></select>
+<label id="groupControl"><input type="checkbox" checked id="group"> Group by vendor</label>
 </div>
 <div id="results"></div>
 <p id="note"></p>
 </section>
-<footer><span id="source" role="status">Loading prices…</span><button id="retry" hidden>Refresh prices</button><a href="../">Back to Lab post ↗</a></footer>
+<footer><div>Pricing data from <a href="https://www.llm-prices.com/">Simon Willison’s LLM pricing calculator</a><br><span id="source" role="status">Loading prices…</span><button id="retry" hidden>Refresh prices</button></div><a href="../">Back to Lab post ↗</a></footer>
 </main>
 <dialog aria-labelledby="about">
 <form method="dialog"><button>Close</button></form>
@@ -46,7 +53,7 @@
 <p>Each picture sets a sample budget for one task. Tokens are pieces of text. Input is what you send, including previous messages. Output is what the model writes. Code and different languages use different amounts.</p>
 <p>A web app concept allows 20,000 input and 8,000 output tokens across a brief, a first pass at the interface and revisions. These are planning assumptions. Replace them with your own usage.</p>
 <p>Dollar estimates cover API tokens only. We apply standard rates to totals across short requests. Reused input assumes cache hits at the listed discount, or regular input rates if none is listed. Long prompts, cache writes, extra reasoning, tools, hosting and human work can change the bill.</p>
-<p>Generations pairs the two highest versions in selected model lines at today’s listed rates. Gemini 4 has new names, so we pair Argon with 3.8 Flash across tiers. Change either model to compare other releases. These are cross-model differences, not historical price changes.</p>
+<p>Generations shows the two highest version numbers listed for each model line at current rates. A single bar means only one version is listed. Use the version menus to explore older releases. All bars share a dollar scale. The order of the lines does not indicate a quality ranking.</p>
 <p>Quality uses your own test results. Divide the cost of one attempt by the fraction you would accept to estimate the average cost of a usable result. This assumes similar attempts with the same odds each time.</p>
 <p>Prices from <a href="https://www.llm-prices.com/">LLM Prices</a>. Provider marks from <a href="./icons-license.txt">Lobe Icons</a>.</p>
 </dialog>
