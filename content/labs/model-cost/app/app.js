@@ -152,7 +152,7 @@ function cost(m, input, output, cached) {
 }
 // Match display names because the feed uses both dots and dashes in version IDs.
 function makePairs() {
-  return groups.map(([vendor,icon,lines]) => {
+  return groups.map(([vendor,,lines]) => {
     const families = []
     for (const line of lines) {
       const versions = new Map()
@@ -168,7 +168,7 @@ function makePairs() {
       const choices = [...versions.keys()].sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
       families.push({line,versions,choices,selected:choices.slice(0,2)})
     }
-    return {vendor,icon,families}
+    return {vendor,families}
   })
 }
 function bar(value, max, previous=false) {
@@ -178,18 +178,40 @@ function bar(value, max, previous=false) {
   track.append(fill)
   return track
 }
+const logos = new Map(groups.map(([vendor,icon])=>[vendor,icon]))
+const collapsed = new Set()
+function addLogo(target,vendor) {
+  if (!logos.has(vendor)) return
+  const logo = element('img')
+  logo.src = './'+logos.get(vendor)+'.svg'
+  logo.alt = ''
+  target.prepend(logo)
+}
+
+function vendorGroup(vendor,name) {
+  const key = view+'-'+vendor
+  const group = element('details')
+  const heading = element('summary',name)
+  addLogo(heading,vendor)
+  group.append(heading)
+  group.open = !collapsed.has(key)
+  group.ontoggle = () => {
+    if (!group.isConnected) return
+    if (group.open) collapsed.delete(key)
+    else collapsed.add(key)
+  }
+  results.append(group)
+  return group
+}
+
 function generations(price) {
-  const grid = element('div',null,'generations')
-  const scale = Math.max(...pairs.flatMap(group=>group.families.flatMap(
+  const maxima = pairs.map(({families})=>Math.max(0,...families.flatMap(
     family=>family.selected.map(v=>price(family.versions.get(v))))))
-  for (const {vendor,icon,families} of pairs) {
-    const block = element('div')
-    const brand = element('h3', vendor==='google'?'Gemini':vendors[vendor])
-    const logo = element('img')
-    logo.src = './'+icon+'.svg'
-    logo.alt = ''
-    brand.prepend(logo)
-    block.append(brand)
+  const shared = Math.max(...maxima)
+  for (const [index,{vendor,families}] of pairs.entries()) {
+    const scale = byId('baseline').checked ? shared : maxima[index]
+    const block = vendorGroup(vendor,vendor==='google'?'Gemini':vendors[vendor])
+    block.firstChild.append(element('small','Scale to '+money(scale)))
     if (!families.length) block.append(element('p','No matching versions listed.'))
     for (const {line,versions,choices,selected} of families) {
       const row = element('div',null,'pair')
@@ -222,9 +244,7 @@ function generations(price) {
       row.append(label,lines)
       block.append(row)
     }
-    grid.append(block)
   }
-  results.append(grid)
 }
 function list(price) {
   const quality = view===2
@@ -232,7 +252,7 @@ function list(price) {
   const matches = models.filter(m=>[m.vendor,vendors[m.vendor],m.name,m.id].join(' ').toLowerCase().includes(query))
   const adjusted = m => price(m)*10/scores.get(m.id)
   const ordering = byId('sort').selectedIndex
-  const grouped = !quality && byId('group').checked
+  const grouped = byId('group').checked
   const vendorName = m => vendors[m.vendor] ?? m.vendor
   matches.sort((a,b) => {
     if (grouped && a.vendor!==b.vendor) return vendorName(a).localeCompare(vendorName(b))
@@ -249,18 +269,40 @@ function list(price) {
   const bestScale = Math.max(0,...matches.filter(m=>scores.get(m.id)).map(adjusted))
   if (quality) {
     const head = element('div',null,'quality headings')
-    head.append(...['Model','Base cost','Usable / 10','Adjusted'].map(t=>element('span',t)))
+    const bulk = element('select')
+    bulk.id = 'bulk'
+    bulk.setAttribute('aria-label','Set usable results out of ten for every model')
+    const values = new Set(models.map(m=>scores.get(m.id)))
+    const common = values.size===1 ? scores.get(models[0].id) : undefined
+    bulk.add(new Option(values.size>1 ? 'Usable · Mixed' : 'Usable / 10',''))
+    bulk.options[0].disabled = true
+    for (let i=0;i<=10;i++) bulk.add(new Option('Usable · '+i+'/10',i,false,common===i))
+    bulk.add(new Option('Clear all','clear'))
+    bulk.onchange = () => {
+      scores.clear()
+      if (bulk.value!=='clear') {
+        for (const model of models) scores.set(model.id,+bulk.value)
+      }
+      render()
+      byId('bulk').focus()
+    }
+    head.append(element('span','Model'),element('span','Base cost'),bulk,element('span','Adjusted'))
     results.append(head)
   }
+  let container = results
   let previousVendor
   for (const m of matches) {
     if (grouped && m.vendor!==previousVendor) {
-      results.append(element('h3',vendorName(m)))
+      container = vendorGroup(m.vendor,vendorName(m))
       previousVendor=m.vendor
     }
     const row = element('div',null,quality?'quality':'line single')
     const label = element('span',nameOf(m))
-    if (!grouped) label.append(element('small',vendorName(m)))
+    if (!grouped) {
+      const vendor = element('small',vendorName(m),'vendor')
+      addLogo(vendor,m.vendor)
+      label.append(vendor)
+    }
     row.append(label)
     if (!quality) row.append(bar(price(m),max))
     row.append(element('b',money(price(m))))
@@ -280,7 +322,7 @@ function list(price) {
       row.append(select, element('b',score == null ? '—' : score ? money(adjusted(m)) : 'No hits'))
       if (score) row.append(bar(adjusted(m),bestScale))
     }
-    results.append(row)
+    container.append(row)
   }
 }
 function render() {
@@ -290,11 +332,11 @@ function render() {
   byId('budget').textContent = number(input)+' input tokens ('+number(cached)+' cached) + '+number(output)+' output tokens per task'
   const total = quantity===1?'one task':number(quantity)+' tasks'
   byId('summary').textContent = [
-    'USD for '+total+' · Top bar vs. bottom bar · One scale across providers',
+    'USD for '+total+' · '+(byId('baseline').checked?'One scale across providers':'Separate scale per provider'),
     'USD for '+total+' · '+models.length+' standard text rates · '+money(models.reduce((sum,m)=>sum+price(m),0))+' to run this workload on every model',
-    'How many of 10 attempts would you use? Enter your test results to estimate the cost of getting '+total+' accepted, including retries.'
+    'Cost for '+total+' including retries. The Usable header sets all models, even hidden ones. Adjust individual rows as needed.'
   ][view]
-  byId('groupControl').hidden = view!==1
+  byId('baselineControl').hidden = view!==0
   byId('filters').hidden = view===0
   results.replaceChildren()
   if (!models.length) return
@@ -314,10 +356,11 @@ Array.from(byId('views').children).forEach((button,i)=>{
     render()
   }
 })
-byId('help').onclick = () => byId('about').showModal()
+byId('help').onclick = () => byId('guide').showModal()
 byId('search').oninput = render
 byId('sort').onchange = render
 byId('group').onchange = render
+byId('baseline').onchange = render
 
 const endpoint = 'https://www.llm-prices.com/current-v1.json'
 async function loadPrices() {
