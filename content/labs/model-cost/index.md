@@ -25,4 +25,14 @@ What should I *actually* be spending my *attention* on right now?
 
 I can fire off a prompt for that web app in a few seconds. Do I want to spend the next 30 minutes going through what came back and deciding what’s worth keeping?
 
-The more I understand what these models can do, the more inclined I am to put off building for a bit. I’d often get more out of that half hour if I spent it sorting through the decisions I need to make and getting the path forward clear in my head and on paper.
+I wonder how many of us have gone through some version of this. When I first got my hands on AI, I was pretty hesitant to send a prompt. I’d spend a fair amount of time thinking through exactly what to ask.
+
+As the models got better, I started firing off all sorts of things just to see what would happen. There was a cost to waiting, too. The longer I waited to try something, the longer it took me to learn what these models could do.
+
+Lately I’ve felt the pendulum swinging back. I know these things can crank through a build. I don’t need to test that anymore.
+
+What’s been really fun is getting that half hour back to spend entirely on the design. What do I want to make? How do I want it to feel? Once I’ve worked that out in my head and on paper, I can think through the technical details and put a plan together.
+
+Then I’ll fire off the prompt.
+
+It’s starting to feel a little more human and hands-on again, which I love.
