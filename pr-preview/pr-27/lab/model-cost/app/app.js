@@ -55,7 +55,32 @@ const tasks = [
     ' koookwwwwwwwwwwwwkwk',' koookwgggggggggwwkwk',' koookwwwwwwwwwwwwkwk',
     ' koookkkkkkkkkkkkkkkkkk',' kookyyyyyyyyyyyyyyyyyk',' kookywwwwyyyyyyyyyyyok',
     ' kookyyyyyyyyyyyyyyyok',' kokyyyyyyyyyyyyyyyyok',' kokyyyyyyyyyyyyyyyok',
-    ' kokyyyyyyyyyyyyyyyok',' kkoyyyyyyyyyyyyyyok',' koooooooooooooooook','  kkkkkkkkkkkkkkkkk','   sssssssssssssssss']]
+    ' kokyyyyyyyyyyyyyyyok',' kkoyyyyyyyyyyyyyyok',' koooooooooooooooook','  kkkkkkkkkkkkkkkkk','   sssssssssssssssss']],
+  ['Support chat', 2000, 500, 75, [
+    '  kkkkkkkkkkkkk',' kbbbbbbbbbbbbbk','kbbbbbbbbbbbbbbbk','kbbbbbbbbbbbbbbbk',
+    'kbbwwbbwwbbwwbbbk','kbbwwbbwwbbwwbbbk','kbbbbbbbbbbbbbbbkkk','kbbbbbbbbbbbbbbbkyyk',
+    ' kBBBbbBBBBBBBBkyyyyk','  kkbBkkkkkkkkkyyyyyk','  kbBkyyyykkkkkkkkyyk','  kkkwyyyyyyyyyyyyyyk',
+    '     kyyyyyyyyyyyyyok','      kooooooooooyok','       kkkkkkkkkkkyk','                  kk','      ssssssssssssss']],
+  ['Product copy', 2000, 150, 25, [
+    '         kk','       kkyykk','     kkyyywwykk','   kkyyywwyyyyykk',' kkyyywwyyyyyyyyykk',
+    'kyyywwyyyyyyyyyyookk','kkywyyyyyyyyyykkook','korkyyyyyyyykkooook','korrkkyyyykkooooook',
+    'koorrrokkkooooooook','koooorrrkokoooooook','koooooookoooooooook','koyyooookoooooookkk',
+    ' kkoyyookooooookk','   kkyoookoookk','     kkkokokk','        kkk','  sssssssssssssss']],
+  ['Slide deck', 10000, 4000, 25, [
+    '         kk',' kkkkkkkkkkkkkkkkkk',' kggggggggggggggggk',' kkkkkkkkkkkkkkkkkk',
+    '  kwwwwwwwwwwwwwwk','  kwwbbbwwwkkkkwwk','  kwbbbbwwwwwwwwwk','  kwbbbbrrwggggwwk',
+    '  kwbbbbrrwwwwwwwk','  kwwbbrrwwggggwwk','  kwwwwwwwwwwwwwwk',' kkkkkkkkkkkkkkkkkk',
+    ' kggggggggggggggggk',' kkkkkkkkkkkkkkkkkk','        kkkk','       kk  kk','      kk    kk','    ssssssssssss']],
+  ['Code review', 80000, 2000, 50, [
+    '  kkkkkkkkkkkkkk',' kggggggggggggggk',' kkkkkkkkkkkkkkkk',' kwbbwbbbbwwwwwwk',
+    ' kwwwggggwwkkkkkwk',' kwbbwwwwkkbbwwwkk',' kwwwwwwkbwwwwwwbwk',' kwgggggkbwwwwwbwbk',
+    ' kwwwwwwkbwwwwbwwbk',' kwbbbbwkbwwwwwwwbk',' kwwwwwwgkkbbbbbkk',' kgggggggggkkkkkkk',
+    '  kkkkkkkkkkkkkkkrk','                 krk','                  krk','                   k','  sssssssssssssssssss']],
+  ['Business plan', 20000, 20000, 0, [
+    '       kkkkkkk','      kgggggggk','      kgkkkkkgk','  kkkkkkkkkkkkkkkkk',
+    ' koooooooooooooooook',' kooyyyyyyyyyyyyyook',' koooooooooooooooook',' koooooooooooooooook',
+    ' koooooookkkoooooook',' kkkkkkkkyyykkkkkkkk',' krroooookkkooooorrk',' krrooooooooooooorrk',
+    ' krrooooooooooooorrk',' krrrrrrrrrrrrrrrrrk','  kkkkkkkkkkkkkkkkk','   sssssssssssssssss']]
 ]
 
 const fields = ['input','output','cached','quantity'].map(byId)
@@ -90,11 +115,30 @@ function updateTask() {
     byId('tasks').children[i].setAttribute('aria-pressed', match)
   })
 }
+const rail = byId('tasks')
+function syncArrows() {
+  byId('back').disabled = rail.scrollLeft < 1
+  byId('next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1
+}
+function moveRail(direction) {
+  const step = rail.children[1].offsetLeft - rail.children[0].offsetLeft
+  rail.scrollBy({left:direction * step * Math.max(1,Math.floor(rail.clientWidth / step))})
+}
+byId('back').onclick = () => moveRail(-1)
+byId('next').onclick = () => moveRail(1)
+rail.onscroll = syncArrows
+new ResizeObserver(syncArrows).observe(rail)
+
+const vendors = {
+  amazon:'Amazon', anthropic:'Anthropic', deepseek:'DeepSeek', google:'Google',
+  'meta-ai':'Meta', minimax:'MiniMax', mistral:'Mistral', 'moonshot-ai':'Moonshot AI',
+  openai:'OpenAI', qwen:'Qwen', typesafe:'Typesafe', xai:'xAI'
+}
 const groups = [
-  ['Anthropic','claude','anthropic',/^claude-opus-\d/],
-  ['OpenAI','openai','openai',/^gpt-\d+(\.\d+)?-astra$/],
-  ['Gemini','gemini','google',/^gemini-\d+(\.\d+)?-(argon|flash)$/],
-  ['Meta','meta','meta-ai',/^muse-spark-\d+(\.\d+)?$/]
+  ['anthropic','claude',['Fable','Opus','Sonnet','Haiku','Mythos']],
+  ['openai','openai',['Astra','Sol','Terra','Luna','Cyber']],
+  ['google','gemini',['Argon','Carbon','Neon','Hydrogen','Pro','Flash','Flash-Lite']],
+  ['meta-ai','meta',['Wonder','Spark','Ember','Spark Contributor']]
 ]
 let models = [], pairs = [], view = 0
 const scores = new Map()
@@ -106,13 +150,25 @@ const nameOf = m => m.name.replace(/ ≤\d+k$/, '')
 function cost(m, input, output, cached) {
   return ((input-cached)*m.input + cached*(m.input_cached ?? m.input) + output*m.output)/1e6
 }
+// Match display names because the feed uses both dots and dashes in version IDs.
 function makePairs() {
-  return groups.map(([provider,icon,vendor,pattern],i) => {
-    const choices = models.filter(m => m.vendor===vendor && (vendor!=='google'||m.id.startsWith('gemini')))
-    const latest = choices.filter(m => pattern.test(m.id))
-      .sort((a,b) => b.id.localeCompare(a.id,'en',{numeric:true}))
-    const selected = [0,1].map(j => choices.find(m=>m.id===pairs[i]?.selected[j]?.id) ?? latest[j])
-    return {provider, icon, choices, selected}
+  return groups.map(([vendor,icon,lines]) => {
+    const families = []
+    for (const line of lines) {
+      const versions = new Map()
+      for (const m of models) {
+        if (m.vendor!==vendor) continue
+        const version = nameOf(m).match(/\d+(?:\.\d+)?/)?.[0]
+        if (!version) continue
+        const family = nameOf(m).replace(/^(Claude |GPT-|Gemini |Muse )/,'')
+          .replace(version,'').replace(/ Preview$/,'').trim().replace(/ +/g,' ').replace('Flash Lite','Flash-Lite')
+        if (family === line) versions.set(version,m)
+      }
+      if (!versions.size) continue
+      const choices = [...versions.keys()].sort((a,b)=>b.localeCompare(a,'en',{numeric:true}))
+      families.push({line,versions,choices,selected:choices.slice(0,2)})
+    }
+    return {vendor,icon,families}
   })
 }
 function bar(value, max, previous=false) {
@@ -123,46 +179,63 @@ function bar(value, max, previous=false) {
   return track
 }
 function generations(price) {
-  const max = Math.max(...pairs.flatMap(p=>p.selected.filter(Boolean).map(price)))
-  for (const {provider,icon,choices,selected} of pairs) {
-    const row = element('div',null,'pair')
-    const brand = element('strong',provider)
+  const grid = element('div',null,'generations')
+  const scale = Math.max(...pairs.flatMap(group=>group.families.flatMap(
+    family=>family.selected.map(v=>price(family.versions.get(v))))))
+  for (const {vendor,icon,families} of pairs) {
+    const block = element('div')
+    const brand = element('h3', vendor==='google'?'Gemini':vendors[vendor])
     const logo = element('img')
     logo.src = './'+icon+'.svg'
     logo.alt = ''
     brand.prepend(logo)
-    row.append(brand)
-    selected.forEach((model,j)=>{
-      const line = element('div',null,'line')
-      const select = element('select')
-      select.setAttribute('aria-label', provider + (j?' baseline model':' comparison model'))
-      if (!model) select.add(new Option('Choose model',''))
-      choices.forEach(m=>select.add(new Option(nameOf(m),m.id,false,m===model)))
-      select.onchange = () => {
-        selected[j] = choices.find(m=>m.id===select.value)
-        render()
+    block.append(brand)
+    if (!families.length) block.append(element('p','No matching versions listed.'))
+    for (const {line,versions,choices,selected} of families) {
+      const row = element('div',null,'pair')
+      const label = element('div',line)
+      if (selected.length===2) {
+        const [current,prior] = selected.map(v=>price(versions.get(v)))
+        const delta = prior ? 100*(current/prior-1) : null
+        label.append(element('small',delta===null?'—':delta===0?'Same':(delta>0?'+':'−')+Number(Math.abs(delta).toPrecision(3))+'%'))
       }
-      line.append(select, bar(model?price(model):0,max,j), element('b',model?money(price(model)):'—'))
-      row.append(line)
-    })
-    const [current,prior] = selected
-    const delta = prior && current && price(prior) ? 100*(price(current)/price(prior)-1) : null
-    const change = delta===null?'—':delta===0?'Same':(delta>0?'+':'−')+Number(Math.abs(delta).toPrecision(3))+'%'
-    const difference = element('span',change,'change')
-    if (provider==='Gemini' && current?.id.includes('argon') && prior?.id.includes('flash')) {
-      difference.append(element('small','Cross-tier'))
+      const lines = element('div')
+      selected.forEach((v,j)=>{
+        const item = element('div',null,'version')
+        const value = price(versions.get(v))
+        let control = element('span',v)
+        if (choices.length>1) {
+          control = element('select')
+          control.setAttribute('aria-label',line+(j?' baseline version':' comparison version'))
+          for (const version of choices) control.add(new Option(version,version,false,version===v))
+          control.onchange = () => {
+            const other = 1-j
+            if (selected[other]===control.value) selected[other]=v
+            selected[j]=control.value
+            render()
+            results.querySelector('[aria-label="'+control.getAttribute('aria-label')+'"]').focus()
+          }
+        }
+        item.append(control,bar(value,scale,j),element('b',money(value)))
+        lines.append(item)
+      })
+      row.append(label,lines)
+      block.append(row)
     }
-    row.append(difference)
-    results.append(row)
+    grid.append(block)
   }
+  results.append(grid)
 }
 function list(price) {
   const quality = view===2
   const query = byId('search').value.trim().toLowerCase()
-  const matches = models.filter(m=>(m.vendor+' '+m.name+' '+m.id).toLowerCase().includes(query))
+  const matches = models.filter(m=>[m.vendor,vendors[m.vendor],m.name,m.id].join(' ').toLowerCase().includes(query))
   const adjusted = m => price(m)*10/scores.get(m.id)
   const ordering = byId('sort').selectedIndex
+  const grouped = !quality && byId('group').checked
+  const vendorName = m => vendors[m.vendor] ?? m.vendor
   matches.sort((a,b) => {
+    if (grouped && a.vendor!==b.vendor) return vendorName(a).localeCompare(vendorName(b))
     if (ordering===2) return a.name.localeCompare(b.name)
     if (quality && scores.has(a.id)!==scores.has(b.id)) return scores.has(a.id)?-1:1
     const value = m => quality && scores.has(m.id) ? adjusted(m) : price(m)
@@ -179,10 +252,15 @@ function list(price) {
     head.append(...['Model','Base cost','Usable / 10','Adjusted'].map(t=>element('span',t)))
     results.append(head)
   }
+  let previousVendor
   for (const m of matches) {
+    if (grouped && m.vendor!==previousVendor) {
+      results.append(element('h3',vendorName(m)))
+      previousVendor=m.vendor
+    }
     const row = element('div',null,quality?'quality':'line single')
     const label = element('span',nameOf(m))
-    label.append(element('small',m.vendor))
+    if (!grouped) label.append(element('small',vendorName(m)))
     row.append(label)
     if (!quality) row.append(bar(price(m),max))
     row.append(element('b',money(price(m))))
@@ -212,17 +290,18 @@ function render() {
   byId('budget').textContent = number(input)+' input tokens ('+number(cached)+' cached) + '+number(output)+' output tokens per task'
   const total = quantity===1?'one task':number(quantity)+' tasks'
   byId('summary').textContent = [
-    'USD for '+total+' · First model compared with the second',
+    'USD for '+total+' · Top bar vs. bottom bar · One scale across providers',
     'USD for '+total+' · '+models.length+' standard text rates · '+money(models.reduce((sum,m)=>sum+price(m),0))+' to run this workload on every model',
     'How many of 10 attempts would you use? Enter your test results to estimate the cost of getting '+total+' accepted, including retries.'
   ][view]
+  byId('groupControl').hidden = view!==1
   byId('filters').hidden = view===0
   results.replaceChildren()
   if (!models.length) return
   if (!view) generations(price)
   else list(price)
   byId('note').textContent = [
-    'Starting pairs use the two latest listed versions of Opus, Astra and Spark. Gemini compares 4 Argon with 3.8 Flash across tiers. Choose any name to swap models.',
+    'Each line starts with its two newest listed versions. Change a version to compare older releases. A single bar means only one version is listed.',
     'Standard text rates only. Image pricing and long-context surcharges are excluded.',
     'Test scores stay in this tab until reload. Scored models sort first. No hits means there’s no usable result to price.'
   ][view]
@@ -238,6 +317,7 @@ Array.from(byId('views').children).forEach((button,i)=>{
 byId('help').onclick = () => byId('about').showModal()
 byId('search').oninput = render
 byId('sort').onchange = render
+byId('group').onchange = render
 
 const endpoint = 'https://www.llm-prices.com/current-v1.json'
 async function loadPrices() {
@@ -254,7 +334,7 @@ async function loadPrices() {
       if (!rows.length) continue
       models = [...new Map(rows.map(m=>[m.id,m])).values()]
       pairs = makePairs()
-      const link = element('a','LLM Prices ↗')
+      const link = element('a','JSON feed ↗')
       link.href = endpoint
       byId('source').replaceChildren(url===endpoint?'Rates dated ':'Offline snapshot · ',updated_at,' · ',link)
       byId('retry').hidden = url===endpoint
@@ -266,5 +346,9 @@ async function loadPrices() {
   byId('retry').hidden = false
 }
 byId('retry').onclick = loadPrices
-byId('tasks').children[3].click()
+const initial = rail.children[3]
+initial.click()
+if (initial.offsetLeft+initial.offsetWidth > rail.offsetLeft+rail.clientWidth) {
+  rail.scrollTo({left:initial.offsetLeft - rail.children[0].offsetLeft,behavior:'instant'})
+}
 loadPrices()
