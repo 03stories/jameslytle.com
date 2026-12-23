@@ -24,7 +24,7 @@ async function playClick(audio, pressed) {
 }
 
 export default function useLabSwitch(isLab) {
-  const labHref = useHref('/other-things');
+  const labHref = useHref('/lab');
   const { key } = useLocation();
   const [pressedKey, setPressedKey] = useState(null);
   const audio = useRef(null);

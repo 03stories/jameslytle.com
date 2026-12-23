@@ -5,7 +5,7 @@ export default function LabTags({ tags, linkToArchive = false }) {
 
   return <div className="lab-topics">
     {tags.map(tag => linkToArchive
-      ? <Link className="lab-badge" key={tag} to={`/other-things?${new URLSearchParams({ tag })}`}>{tag}</Link>
+      ? <Link className="lab-badge" key={tag} to={`/lab?${new URLSearchParams({ tag })}`}>{tag}</Link>
       : <span className="lab-badge" key={tag}>{tag}</span>)}
   </div>;
 }

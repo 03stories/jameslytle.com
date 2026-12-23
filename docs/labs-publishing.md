@@ -1,6 +1,6 @@
 # Publishing to Lab
 
-One exploration is one folder in `content/labs/`. Its short Markdown post gives the artifacts context; the artifacts can be files in that folder or links to work hosted elsewhere. The archive and Pinned section update automatically. Existing `/other-things` URLs stay stable.
+One exploration is one folder in `content/labs/`. Its short Markdown post gives the artifacts context. Artifacts can be files in that folder or links to work hosted elsewhere. The archive and Pinned section update automatically at `/lab/`. Existing `/other-things` URLs redirect to their matching Lab pages.
 
 ## From phone or desktop
 
@@ -74,6 +74,19 @@ I kept the photograph visible so I could see where each color came from.
 The body uses ordinary Markdown links (`[label](./file.html)`) and images (`![description](./image.webp)`), plus HTML for inline video, audio, or iframe embeds. These point directly to the files; there is no special artifact-reference syntax. Local `./` paths work in production and PR previews. You can refer to the same artifact more than once without copying its file.
 
 `cover` chooses the archive preview image. To show it in the post too, add it to the body.
+
+## Host a standalone app
+
+Put the app alongside the post as `content/labs/<slug>/app/`. Use exactly three code files, named `index.html`, `app.js`, and `styles.css`. Images, audio, and other assets can go in the same folder. Load the code and assets with relative URLs such as `./styles.css` and `./app.js`. The site copies the folder as-is when the post is published.
+
+Link to `/lab/<slug>/app/` from the post. The content build adds the deployment prefix for PR previews.
+
+```html
+<a href="/lab/color-study/app/" target="_blank" rel="noopener"
+  aria-label="Preview live (opens in a new tab)">Preview live</a>
+```
+
+Try the link from the post and load the app URL directly in the PR preview. Check the app’s interactions and verify that its styles and assets load under the preview prefix.
 
 For an HTML tool placed inside the body, use a titled, sandboxed iframe and keep an open link nearby:
 

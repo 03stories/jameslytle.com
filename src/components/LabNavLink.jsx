@@ -3,7 +3,7 @@ import LabAtmosphere from './LabAtmosphere';
 
 export default function LabNavLink() {
   return (
-    <NavLink to="/other-things" className="lab-atmosphere-trigger">
+    <NavLink to="/lab" className="lab-atmosphere-trigger">
       <span className="lab-nav-label">
         Lab
         <LabAtmosphere />

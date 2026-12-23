@@ -1,4 +1,4 @@
-import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import MaterialIcon from './components/MaterialIcon';
 import LabNavLink from './components/LabNavLink';
@@ -51,7 +51,7 @@ function ScrollToTopOnRouteChange() {
 
 export default function App() {
   const location = useLocation();
-  const isLab = location.pathname === '/other-things' || location.pathname.startsWith('/other-things/');
+  const isLab = location.pathname === '/lab' || location.pathname.startsWith('/lab/');
   const labSwitchPressed = useLabSwitch(isLab);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobileNavigation, setMobileNavigation] = useState(false);
@@ -138,8 +138,9 @@ export default function App() {
           <Route path="/projects/:slug" element={<ProjectDetailPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/resume" element={<ResumePage />} />
-          <Route path="/other-things" element={<OtherThingsPage />} />
-          <Route path="/other-things/:slug" element={<OtherThingsDetailPage />} />
+          <Route path="/lab" element={<OtherThingsPage />} />
+          <Route path="/lab/:slug" element={<OtherThingsDetailPage />} />
+          <Route path="/other-things/*" element={<Navigate replace to={`/lab${location.pathname.slice('/other-things'.length)}${location.search}${location.hash}`} />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/design-system" element={<SandboxPage />} />
           <Route path="/sandbox" element={<SandboxPage />} />
