@@ -15,6 +15,16 @@ export function contentWatcher() {
       // Generate the imported JSON before Vite serves the first page.
       await build();
 
+      // Vite serves public files by name in dev. Resolve the directory URL before its HTML fallback.
+      server.middlewares.use((request, _response, next) => {
+        const base = server.config.base;
+        if (request.url?.startsWith(base)) {
+          const appUrl = request.url.slice(base.length);
+          request.url = base + appUrl.replace(/^(lab\/[^/]+\/app\/)(?=\?|$)/, '$1index.html');
+        }
+        next();
+      });
+
       let timer;
       let pending = Promise.resolve();
       let closed = false;

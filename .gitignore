@@ -12,3 +12,4 @@ src/content/labs.json
 .resume-password.local
 
 public/content/labs/
+public/lab/

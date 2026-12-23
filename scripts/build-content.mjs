@@ -9,6 +9,7 @@ import { externalContentLinks } from './content-links.mjs';
 const ROOT = process.cwd();
 const CONTENT_ROOT = path.join(ROOT, 'content');
 const PUBLIC_CONTENT_ROOT = path.join(ROOT, 'public', 'content');
+const PUBLIC_LAB_ROOT = path.join(ROOT, 'public', 'lab');
 const OUTPUT_PROJECTS = path.join(ROOT, 'src', 'content', 'projects.json');
 const OUTPUT_OTHER_THINGS = path.join(ROOT, 'src', 'content', 'other-things.json');
 const OUTPUT_SITE = path.join(ROOT, 'src', 'content', 'site.json');
@@ -90,7 +91,16 @@ function sortByDateDesc(items, undatedTime = 0) {
   });
 }
 
-async function copyFolderAssets(sourceDir, destinationDir) {
+async function copyLabApp(sourceDir, destinationDir) {
+  const expectedFiles = ['index.html', 'app.js', 'styles.css'];
+  const codeFiles = await fg('**/*.{html,htm,js,mjs,cjs,css}', { cwd: sourceDir, dot: true });
+  if (codeFiles.length !== expectedFiles.length || expectedFiles.some(file => !codeFiles.includes(file))) {
+    throw new Error(`${path.relative(ROOT, sourceDir)} must contain index.html, app.js, and styles.css as its only HTML, JavaScript, and CSS files`);
+  }
+  await cp(sourceDir, destinationDir, { recursive: true });
+}
+
+async function copyFolderAssets(sourceDir, destinationDir, labAppTarget) {
   await mkdir(destinationDir, { recursive: true });
   const names = await readdir(sourceDir);
 
@@ -100,6 +110,10 @@ async function copyFolderAssets(sourceDir, destinationDir) {
     }
 
     const srcPath = path.join(sourceDir, name);
+    if (labAppTarget && name === 'app') {
+      await copyLabApp(srcPath, labAppTarget);
+      continue;
+    }
     const dstPath = path.join(destinationDir, name);
     const sourceStats = await stat(srcPath);
 
@@ -140,7 +154,8 @@ async function readCollection(collectionName) {
     });
 
     const publicTarget = path.join(PUBLIC_CONTENT_ROOT, collectionName, slug);
-    await copyFolderAssets(sourceDir, publicTarget);
+    const labAppTarget = isLab ? path.join(PUBLIC_LAB_ROOT, slug, 'app') : undefined;
+    await copyFolderAssets(sourceDir, publicTarget, labAppTarget);
   }
 
   return sortByDateDesc(entries, isLab ? -Infinity : 0);
@@ -180,6 +195,7 @@ async function readSitePages() {
 }
 
 async function main() {
+  await rm(PUBLIC_LAB_ROOT, { recursive: true, force: true });
   await mkdir(path.join(ROOT, 'src', 'content'), { recursive: true });
   await mkdir(PUBLIC_CONTENT_ROOT, { recursive: true });
   await rm(PUBLIC_CONTENT_ROOT, {
@@ -221,5 +237,5 @@ async function main() {
 
 main().catch((error) => {
   console.error(error);
-  process.exit(1);
+  process.exitCode = 1;
 });

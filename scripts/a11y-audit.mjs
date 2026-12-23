@@ -17,7 +17,8 @@ async function auditHtmlFile(filePath) {
     errors.push('Missing `lang` attribute on <html>.');
   }
 
-  const standaloneLabArtifact = path.relative(ROOT, filePath).split(path.sep).join('/').startsWith('dist/content/labs/');
+  const outputPath = path.relative(ROOT, filePath).split(path.sep).join('/');
+  const standaloneLabArtifact = outputPath.startsWith('dist/content/labs/') || /^dist\/lab\/[^/]+\/app\//.test(outputPath);
   if (!standaloneLabArtifact && !/href="#main-content"/i.test(html)) {
     errors.push('Missing skip link to #main-content.');
   }

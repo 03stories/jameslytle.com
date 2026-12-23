@@ -14,7 +14,7 @@ export default function OtherThingsDetailPage() {
   if (entry) return <LabEntryPage entry={entry} />;
   const album = albums.find(entry => entry.slug === slug) || (slug === 'design-docs' ? projects.find(entry => entry.slug === slug) : null);
   const item = labItems.find(entry => entry.slug === slug);
-  if (!album) return <section className="portfolio-page"><h2>Artifact not found</h2><Link className="portfolio-text-link" to="/other-things">Back to Lab</Link></section>;
+  if (!album) return <section className="portfolio-page"><h2>Artifact not found</h2><Link className="portfolio-text-link" to="/lab">Back to Lab</Link></section>;
   const position = labItems.findIndex(entry => entry.slug === slug);
   const previous = position > 0 ? labItems[position - 1] : null;
   const next = position >= 0 ? labItems[position + 1] : null;
@@ -22,7 +22,7 @@ export default function OtherThingsDetailPage() {
   return (
     <article className="portfolio-page case-study lab-artifact">
       <header className="case-study-opening">
-        <Link className="portfolio-text-link" to="/other-things"><MaterialIcon name="chevron_right" />All Lab work</Link>
+        <Link className="portfolio-text-link" to="/lab"><MaterialIcon name="chevron_right" />All Lab work</Link>
         <h2>{item?.title || album.title}</h2>
         {item && <p className="case-study-headline">{item.summary}</p>}
         <div className="project-meta">{item && <p className="meta">Role: {item.role}</p>}{date !== 'No date' && <p className="meta">{date}</p>}</div>
@@ -32,10 +32,10 @@ export default function OtherThingsDetailPage() {
       {slug === 'photo-palette' && <PhotoPaletteToolPage />}
       <footer className="case-study-footer">
         <nav className="case-study-pagination" aria-label="Lab navigation">
-          {previous ? <Link className="portfolio-text-link case-study-previous" to={`/other-things/${previous.slug}`}><MaterialIcon name="chevron_right" />Previous: {previous.title}</Link> : <span />}
-          {next && <Link className="portfolio-text-link case-study-next" to={`/other-things/${next.slug}`}>Next: {next.title}<MaterialIcon name="chevron_right" /></Link>}
+          {previous ? <Link className="portfolio-text-link case-study-previous" to={`/lab/${previous.slug}`}><MaterialIcon name="chevron_right" />Previous: {previous.title}</Link> : <span />}
+          {next && <Link className="portfolio-text-link case-study-next" to={`/lab/${next.slug}`}>Next: {next.title}<MaterialIcon name="chevron_right" /></Link>}
         </nav>
-        <Link className="portfolio-text-link" to="/other-things">All Lab work<MaterialIcon name="chevron_right" /></Link>
+        <Link className="portfolio-text-link" to="/lab">All Lab work<MaterialIcon name="chevron_right" /></Link>
       </footer>
     </article>
   );

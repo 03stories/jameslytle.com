@@ -11,7 +11,7 @@ const recent = entries.filter(entry => entry !== pinned).slice(0, 2);
 
 function LabPreview({ entry, pinned = false }) {
   return (
-    <Link className="home-lab-entry" to={`/other-things/${entry.slug}`}>
+    <Link className="home-lab-entry" to={`/lab/${entry.slug}`}>
       {entry.cover && (
         <img className="home-lab-cover" src={entry.cover} alt="" loading="lazy" decoding="async" />
       )}
@@ -38,7 +38,7 @@ export default function RecentLab() {
       <header className="home-lab-header">
         <h2 id="home-lab-heading">From the Lab</h2>
         <p className="home-lab-tagline">{labDescription}</p>
-        <Link className="portfolio-text-link lab-atmosphere-trigger" to="/other-things">
+        <Link className="portfolio-text-link lab-atmosphere-trigger" to="/lab">
           Explore the Lab
           <span className="lab-nav-label">
             <MaterialIcon name="chevron_right" />
