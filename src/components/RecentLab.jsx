@@ -20,11 +20,10 @@ export default function RecentLab() {
   return (
     <section className="home-projects home-lab" aria-labelledby="home-lab-heading">
       <header className="home-lab-header">
-        <div>
-          <h3 id="home-lab-heading">From the Lab</h3>
-          <p>{labDescription}</p>
-        </div>
-        <Link to="/lab" className="home-lab-all">Explore the Lab <MaterialIcon name="chevron_right" /></Link>
+        <h3 id="home-lab-heading">
+          <Link to="/lab">From the Lab <MaterialIcon name="chevron_right" /></Link>
+        </h3>
+        <p>{labDescription}</p>
       </header>
       <ul className="home-project-list" role="list">
         {listed.map((entry) => (
