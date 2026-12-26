@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import entries from '../content/labs.json';
+import { labDescription } from '../content/labDescription';
 import MaterialIcon from './MaterialIcon';
 
 const statements = {
@@ -17,12 +18,19 @@ export default function RecentLab() {
   if (!listed.length) return null;
 
   return (
-    <section className="home-projects" aria-labelledby="home-lab-heading">
-      <h3 id="home-lab-heading"><Link to="/lab">From the Lab</Link></h3>
+    <section className="home-projects home-lab" aria-labelledby="home-lab-heading">
+      <header className="home-lab-header">
+        <div>
+          <h3 id="home-lab-heading">From the Lab</h3>
+          <p>{labDescription}</p>
+        </div>
+        <Link to="/lab" className="home-lab-all">Explore the Lab <MaterialIcon name="chevron_right" /></Link>
+      </header>
       <ul className="home-project-list" role="list">
         {listed.map((entry) => (
           <li key={entry.slug}>
             <Link className="home-project-link" to={`/lab/${entry.slug}`}>
+              {entry.cover && <img className="home-project-thumb" src={entry.cover} alt="" loading="lazy" decoding="async" />}
               <span className="home-project-title">{entry.title}</span>
               <span className="home-project-statement">{statements[entry.slug] ?? entry.summary}</span>
               <MaterialIcon name="chevron_right" />

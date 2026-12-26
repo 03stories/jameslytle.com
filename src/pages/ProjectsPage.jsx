@@ -2,13 +2,7 @@ import { Link } from 'react-router-dom';
 import projects from '../content/projects.json';
 import visibility from '../content/projectVisibility.json';
 import MaterialIcon from '../components/MaterialIcon';
-
-const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
-const overrides = {
-  forward: { title: 'Forward', image: asset('content/projects/forward/forward-preview.png'), alt: 'Forward product website beside a mobile customer narrative', role: 'Product originator, design and implementation lead' },
-  juicebox: { image: asset('content/projects/juicebox/juicebox-sample-poster.jpg'), alt: 'Juicebox customer survey report with interactive result cards', role: 'Product design lead' },
-  'forward-narrative-skill': { title: 'Forward Narrative Skill', image: asset('content/projects/forward-narrative-skill/project-thumbnail.jpg'), alt: 'Claude narrative authoring beside the rendered Forward product story', role: 'AI product system, design and implementation lead' }
-};
+import { projectPresentation } from '../content/projectPresentation';
 
 export default function ProjectsPage() {
   const listed = visibility.filter((item) => item.projects).map((item) => projects.find((project) => project.slug === item.slug)).filter(Boolean);
@@ -20,7 +14,7 @@ export default function ProjectsPage() {
       </header>
       <ul className="project-index">
         {listed.map((project) => {
-          const presentation = overrides[project.slug] || {};
+          const presentation = projectPresentation[project.slug] || {};
           const historical = project.slug === 'finestra-art-app';
           return (
             <li key={project.slug}>
