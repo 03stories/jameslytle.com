@@ -1,54 +1,41 @@
 import { Link } from 'react-router-dom';
-import { labDescription } from '../content/labDescription.js';
 import entries from '../content/labs.json';
-import { formatMonthLabel } from '../utils/formatDate';
-import LabAtmosphere from './LabAtmosphere';
+import { labDescription } from '../content/labDescription';
 import MaterialIcon from './MaterialIcon';
 
-// The content build supplies published entries in descending date order.
-const pinned = entries.find(entry => entry.featured);
-const recent = entries.filter(entry => entry !== pinned).slice(0, 2);
+const statements = {
+  snark: 'I brought Arc-style spaces and pinned tabs to Chrome.',
+  'model-cost': 'I made a calculator for comparing AI model costs on everyday tasks.',
+  'advent-wallpaper': 'I made a nativity wallpaper that changes with local daylight and weather.'
+};
 
-function LabPreview({ entry, pinned = false }) {
-  return (
-    <Link className="home-lab-entry" to={`/lab/${entry.slug}`}>
-      {entry.cover && (
-        <img className="home-lab-cover" src={entry.cover} alt="" loading="lazy" decoding="async" />
-      )}
-      <div className="home-lab-copy">
-        {(pinned || entry.date) && (
-          <p className="home-lab-meta">
-            {pinned && 'Pinned'}
-            {pinned && entry.date && ' · '}
-            {entry.date && <time dateTime={entry.date}>{formatMonthLabel(entry.date)}</time>}
-          </p>
-        )}
-        <h3>{entry.title}<MaterialIcon name="chevron_right" /></h3>
-        {pinned && <p>{entry.summary}</p>}
-      </div>
-    </Link>
-  );
-}
+// The content build supplies published entries in descending date order.
+const pinned = entries.find((entry) => entry.featured);
+const recent = entries.filter((entry) => entry !== pinned).slice(0, 2);
+const listed = pinned ? [pinned, ...recent] : recent;
 
 export default function RecentLab() {
-  if (!entries.length) return null;
+  if (!listed.length) return null;
 
   return (
-    <section className="home-lab" aria-labelledby="home-lab-heading">
+    <section className="home-projects home-lab" aria-labelledby="home-lab-heading">
       <header className="home-lab-header">
-        <h2 id="home-lab-heading">From the Lab</h2>
-        <p className="home-lab-tagline">{labDescription}</p>
-        <Link className="portfolio-text-link lab-atmosphere-trigger" to="/lab">
-          Explore the Lab
-          <span className="lab-nav-label">
-            <MaterialIcon name="chevron_right" />
-            <LabAtmosphere />
-          </span>
-        </Link>
+        <h3 id="home-lab-heading">
+          <Link to="/lab">From the Lab <MaterialIcon name="chevron_right" /></Link>
+        </h3>
+        <p>{labDescription}</p>
       </header>
-      <ul className="home-lab-list">
-        {pinned && <li className="home-lab-pinned"><LabPreview entry={pinned} pinned /></li>}
-        {recent.map(entry => <li key={entry.slug}><LabPreview entry={entry} /></li>)}
+      <ul className="home-project-list" role="list">
+        {listed.map((entry) => (
+          <li key={entry.slug}>
+            <Link className="home-project-link" to={`/lab/${entry.slug}`}>
+              {entry.cover && <img className="home-project-thumb" src={entry.cover} alt="" loading="lazy" decoding="async" />}
+              <span className="home-project-title">{entry.title}</span>
+              <span className="home-project-statement">{statements[entry.slug] ?? entry.summary}</span>
+              <MaterialIcon name="chevron_right" />
+            </Link>
+          </li>
+        ))}
       </ul>
     </section>
   );
