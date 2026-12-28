@@ -398,6 +398,154 @@
         animation: none;
       }
     }
+    [hidden],
+    #art[hidden] {
+      display: none !important;
+    }
+    #board {
+      position: absolute;
+      inset: 0;
+      isolation: isolate;
+    }
+    #state {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background: var(--paper);
+    }
+    .ball {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      border-radius: 50%;
+      border: 2px solid var(--c);
+      background: color-mix(in srgb, var(--c) 12%, var(--paper));
+      color: var(--c);
+    }
+    .ball:active {
+      cursor: grabbing;
+    }
+    .overlap .ball {
+      background: color-mix(in srgb, var(--c) 24%, transparent);
+    }
+    .ball:focus-visible {
+      outline: 2px dashed;
+      outline-offset: 4px;
+    }
+    .ball small {
+      position: absolute;
+      bottom: 64%;
+      color: var(--ink);
+      letter-spacing: 0;
+      font-size: 11px;
+    }
+    .ball input {
+      margin: 0;
+      width: 82%;
+      height: 1.3em;
+      border: none;
+      color: var(--ink);
+      font-family: Georgia, serif;
+      background: none;
+      text-align: center;
+      cursor: text;
+      user-select: text;
+    }
+    .ball input:focus {
+      background: var(--paper);
+      outline: 1px solid var(--c);
+    }
+    .ball button {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      left: 85.35%;
+      top: 85.35%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      cursor: nwse-resize;
+      touch-action: none;
+      font-size: 17px;
+      color: white;
+      background: radial-gradient(circle, var(--c) 43%, transparent 45%);
+    }
+    .keys button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+    }
+    .keys span {
+      margin-left: auto;
+      color: var(--c);
+      font: 14px monospace;
+    }
+    #arrange {
+      font-size: 14px;
+    }
+    .keys button:hover,
+    #arrange:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 1280px) {
+      footer small {
+        display: none;
+      }
+    }
+    @media (max-width: 1000px) {
+      nav {
+        gap: 1.2vw;
+      }
+      nav button {
+        font-size: 13px;
+      }
+    }
+    @media (max-width: 850px) {
+      nav {
+        gap: 0;
+        flex: 1;
+        justify-content: space-between;
+      }
+      nav button {
+        min-width: 0;
+        width: 14%;
+        font-size: 0;
+      }
+      footer,
+      footer .row {
+        gap: 6px;
+      }
+      .sketch .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .keys {
+        order: -1;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+      }
+      .keys button {
+        gap: 3px;
+        font-size: 12px;
+      }
+      .keys span {
+        font-size: 11px;
+      }
+      .sketch figure {
+        min-height: 322px;
+      }
+    }
   </style>
   <div id="page">
     <header>
@@ -454,6 +602,7 @@
             viewBox="0 0 760 600"
             aria-label="Interactive café visit graph"
           ></svg>
+          <div id="board" hidden></div>
         </figure>
       </article>
     </main>
@@ -474,12 +623,23 @@
       ['Where', 'km', 8, '#12745b', 'km'],
       ['When', 'min', 90, '#854699', 'min'],
     ]
-    const titles = ['Things', 'Relationships', 'Observations', 'Patterns']
+    const titles = [
+      'Things',
+      'Relationships',
+      'Observations',
+      'Patterns',
+      'Freeform',
+      'Links',
+      'Overlap',
+    ]
     const hints = [
       'Pick a thing to put it at the center. Adjust group size, cups, distance from home or time spent.',
       'Follow the coffee from café to table. Pick a thread to explore another visit.',
       'Pick a moment on the timeline. Edit the visit and watch its fingerprint change.',
       'Compare visits. What changes together, and what might explain it?',
+      'Place the four attributes anywhere.',
+      'Bring circles closer to form stronger links. Pull them apart to disconnect.',
+      'Layer circles to find shared space. Pick a type below to bring it forward.',
     ]
     // Party size includes James. Distance is measured from home.
     const sample = [
@@ -682,7 +842,202 @@
         )
       )
     }
+    const board = $('#board')
+    const layouts = [
+      [
+        [0.26, 0.31],
+        [0.7, 0.27],
+        [0.35, 0.73],
+        [0.76, 0.69],
+      ],
+      [
+        [0.23, 0.35],
+        [0.5, 0.51],
+        [0.76, 0.28],
+        [0.69, 0.78],
+      ],
+      // Center untouched circles around a shared intersection at any aspect ratio.
+      [null, null, null, null],
+    ]
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+    let positions = structuredClone(layouts),
+      amounts = [55, 35, 65, 45],
+      labels = ['James', 'Coffee', 'Atlanta', 'Monday']
+    let drag = null,
+      layer = 1
+    function layout() {
+      if (view < 4) return
+      const w = board.clientWidth,
+        h = board.clientHeight
+      const scale = Math.min(w, h)
+      const balls = [...board.querySelectorAll('.ball')]
+      const points = balls.map((ball, i) => {
+        const r = 41 + scale * 0.00165 * amounts[i]
+        const offset = 34 + scale * 0.055
+        const [px, py] = positions[view - 4][i] ?? [
+          0.5 + (i % 2 ? offset : -offset) / w,
+          0.5 + (i < 2 ? -offset : offset) / h,
+        ]
+        const x = clamp(px * w, r + 4, w - r - 4),
+          y = clamp(py * h, r + 4, h - r - 4)
+        Object.assign(ball.style, {
+          width: 2 * r + 'px',
+          height: 2 * r + 'px',
+          left: x - r + 'px',
+          top: y - r + 'px',
+        })
+        const input = ball.querySelector('input')
+        input.style.fontSize =
+          clamp(
+            (2.3 * r) / Math.max(1, input.value.length),
+            14,
+            Math.min(32, r * 0.3),
+          ) + 'px'
+        ball.querySelector('small').textContent =
+          dimensions[i][0] + ' · ' + amounts[i]
+        $('.key' + i).lastElementChild.textContent = amounts[i]
+        return { x, y, r }
+      })
+      let lines = '',
+        count = 0
+      points.forEach((a, i) => {
+        for (const b of points.slice(0, i)) {
+          const gap = Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r
+          if (view === 5 && gap < scale * 0.25) {
+            count++
+            lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="currentColor" stroke-width="${clamp(6 - (24 * gap) / scale, 1, 6)}"/>`
+          }
+          if (view === 6 && gap < 0) count++
+        }
+      })
+      board.querySelector('svg').innerHTML = lines
+      $('#state').textContent =
+        view === 4
+          ? 'Independent circles'
+          : count +
+            (view === 5 ? ' linked' : ' overlapping') +
+            (count === 1 ? ' pair' : ' pairs')
+    }
+    function circles(panel) {
+      panel.innerHTML =
+        '<small>How much · 1–100</small><div class="keys"></div><button id="arrange">↺ Restore layout</button>'
+      board.innerHTML =
+        '<svg width="100%" height="100%" aria-hidden="true"></svg><small id="state"></small>'
+      dimensions.forEach(([name, , , c], i) => {
+        const ball = document.createElement('div')
+        ball.className = 'ball'
+        ball.style.setProperty('--c', c)
+        ball.tabIndex = 0
+        ball.setAttribute('role', 'group')
+        ball.setAttribute(
+          'aria-label',
+          name + ' circle. Arrow keys move. Plus and minus resize.',
+        )
+        ball.innerHTML = `<small></small><input maxlength="36" aria-label="${name} label" placeholder="${name}"><button aria-label="Resize ${name}" title="Drag to resize or use arrow keys">↘</button>`
+        board.append(ball)
+        const key = document.createElement('button')
+        key.className = 'key' + i
+        key.style.setProperty('--c', c)
+        key.innerHTML = `<i class="dot"></i>${name}<span></span>`
+        $('.keys').append(key)
+        const input = ball.querySelector('input')
+        input.value = labels[i]
+        input.oninput = () => {
+          labels[i] = input.value
+          layout()
+        }
+        input.onfocus = () => input.select()
+        input.onblur = () => (input.scrollLeft = 0)
+        key.onclick = () => {
+          input.focus()
+          input.select()
+        }
+        const raise = () => (ball.style.zIndex = ++layer)
+        ball.onfocusin = raise
+        ball.onpointerdown = (e) => {
+          if (e.button !== 0 || drag) return
+          raise()
+          if (e.target === input) return
+          e.preventDefault()
+          const box = ball.getBoundingClientRect()
+          const x = box.left + box.width / 2,
+            y = box.top + box.height / 2
+          const resize = e.target.closest('button')
+          ;(resize || ball).focus({ preventScroll: true })
+          ball.setPointerCapture(e.pointerId)
+          drag = {
+            id: e.pointerId,
+            x,
+            y,
+            dx: e.clientX - x,
+            dy: e.clientY - y,
+            resize,
+            initial: amounts[i],
+          }
+        }
+        const move = (x, y) => {
+          const box = board.getBoundingClientRect()
+          const r = ball.offsetWidth / 2 + 4
+          positions[view - 4][i] = [
+            clamp(x - box.left, r, box.width - r) / box.width,
+            clamp(y - box.top, r, box.height - r) / box.height,
+          ]
+          layout()
+        }
+        const size = (v) => {
+          amounts[i] = clamp(Math.round(v), 1, 100)
+          layout()
+        }
+        ball.onpointermove = (e) => {
+          if (drag?.id !== e.pointerId || !ball.hasPointerCapture(e.pointerId))
+            return
+          const { x, y, dx, dy, resize, initial } = drag
+          if (resize) {
+            const delta =
+              Math.hypot(e.clientX - x, e.clientY - y) - Math.hypot(dx, dy)
+            size(
+              initial +
+                delta /
+                  (0.00165 * Math.min(board.clientWidth, board.clientHeight)),
+            )
+          } else move(e.clientX - dx, e.clientY - dy)
+        }
+        ball.onlostpointercapture = (e) => {
+          if (e.pointerId === drag?.id) drag = null
+        }
+        ball.onkeydown = (e) => {
+          e.stopPropagation()
+          if (e.target === input) {
+            if (e.key === 'Enter' || e.key === 'Escape') ball.focus()
+            return
+          }
+          const dx = (e.key === 'ArrowRight') - (e.key === 'ArrowLeft')
+          const dy = (e.key === 'ArrowDown') - (e.key === 'ArrowUp')
+          if (!dx && !dy && !['+', '=', '-'].includes(e.key)) return
+          e.preventDefault()
+          if ((!dx && !dy) || e.target !== ball)
+            size(amounts[i] + (dx - dy || (e.key === '-' ? -1 : 1)))
+          else {
+            const box = ball.getBoundingClientRect()
+            move(
+              box.left + box.width / 2 + dx * 8,
+              box.top + box.height / 2 + dy * 8,
+            )
+          }
+        }
+      })
+      $('#arrange').onclick = () => {
+        positions[view - 4] = structuredClone(layouts[view - 4])
+        layout()
+      }
+    }
+    new ResizeObserver(layout).observe(board)
+
     function draw() {
+      if (view >= 4) {
+        layout()
+        return
+      }
       $('#visit').value = selected
       const focus = document.activeElement.closest('[data-id]')?.dataset.id
       art.innerHTML = [things, flows, timeline, patterns][view]()
@@ -698,6 +1053,7 @@
     }
     function controls() {
       const panel = $('.controls')
+      if (view >= 4) return circles(panel)
       if (view === 3) {
         const select = (title, key, value) =>
           `<label><small>${title}</small><br><select id="${key}">${dimensions
@@ -744,11 +1100,30 @@
     }
     function go(n) {
       const dir = Math.sign(n - view)
-      view = (n + 4) % 4
+      view = (n + titles.length) % titles.length
+      drag = null
+      const sketch = view >= 4
+      $('article').classList.toggle('sketch', sketch)
+      board.hidden = !sketch
+      board.classList.toggle('overlap', view === 6)
+      art.toggleAttribute('hidden', sketch)
+      $('#visit').hidden = sketch
+      $('footer small').textContent = sketch
+        ? 'Circle studies'
+        : 'Fictional café visits'
+      $('#reset').title = sketch
+        ? 'Reset all circle studies'
+        : 'Reset all visits'
+      $('#reset').setAttribute('aria-label', $('#reset').title)
       $('h1').textContent = titles[view]
       $('h1').className = view === 1 || view === 2 ? 'long' : ''
-      $('#index').textContent = 'Study ' + num(view) + ' / 04'
-      $('#hint').textContent = hints[view]
+      $('#index').textContent =
+        'Study ' + num(view) + ' / ' + num(titles.length - 1)
+      $('#hint').textContent =
+        hints[view] +
+        (sketch
+          ? ' Drag a circle to move it, pull ↘ to resize, or click the center to rename it.'
+          : '')
       document.querySelectorAll('nav button').forEach((b, i) => {
         if (i === view) b.setAttribute('aria-current', 'step')
         else b.removeAttribute('aria-current')
@@ -785,6 +1160,13 @@
       draw()
     }
     $('#reset').onclick = () => {
+      if (view >= 4) {
+        positions = structuredClone(layouts)
+        amounts = [55, 35, 65, 45]
+        labels = ['James', 'Coffee', 'Atlanta', 'Monday']
+        go(view)
+        return
+      }
       visits = structuredClone(sample)
       selected = center = group = 0
       metric = 3
@@ -820,7 +1202,7 @@
     let start
     $('main').addEventListener('touchstart', (e) => {
       start =
-        e.target.matches('input,select') || e.touches.length !== 1
+        e.target.closest('.ball,input,select') || e.touches.length !== 1
           ? null
           : e.touches[0]
     })
@@ -834,6 +1216,6 @@
         go(view + Math.sign(dx))
       start = null
     })
-    go(0)
+    go(location.hash === '#circles' ? 4 : 0)
   </script>
 </html>

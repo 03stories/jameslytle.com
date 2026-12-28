@@ -12,4 +12,6 @@ I keep coming back to four questions. Who, what, where and when? For each one, I
 
 I’m trying to feel out where to start. Do I reach for a thing, a relationship or something I observed? I made up eight café visits so I could move between those views and see what kinds of patterns might help me ask why.
 
-[Try the four views](./graph.html).
+[Try the seven views](./graph.html).
+
+In the last three views I can give each attribute a name and a size. I want to see what changes when moving two circles closer together creates a link or an overlap.
