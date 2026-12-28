@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Common Ground · Graph studies</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --paper: #f8f7f0;
+      --ink: #252820;
+      --line: #cecec2;
+      --muted: #616458;
+    }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      margin: 0;
+      font:
+        16px/1.45 -apple-system,
+        BlinkMacSystemFont,
+        'Helvetica Neue',
+        Arial,
+        sans-serif;
+    }
+    #page {
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      padding: 0 4vw;
+    }
+    header,
+    footer,
+    nav,
+    .row,
+    .tools,
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header,
+    footer,
+    .row {
+      justify-content: space-between;
+    }
+    header,
+    footer {
+      height: 82px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+    }
+    footer {
+      border-top: 1px solid var(--line);
+    }
+    .brand {
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      font-size: 20px;
+      gap: 10px;
+    }
+    small,
+    .mono,
+    output {
+      font:
+        12px/1.4 'SFMono-Regular',
+        Consolas,
+        monospace;
+    }
+    small,
+    .mono {
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+    }
+    button,
+    select {
+      font: inherit;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: inherit;
+      padding: 0;
+    }
+    button {
+      min-height: 42px;
+    }
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #235bc0;
+      outline-offset: 4px;
+    }
+    .tools button {
+      min-width: 26px;
+      justify-content: center;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tools button:hover,
+    nav button:hover {
+      text-decoration: underline;
+    }
+    .tools {
+      gap: 26px;
+    }
+    main {
+      overflow: auto;
+      touch-action: pan-y pinch-zoom;
+    }
+    article {
+      min-height: 100%;
+      display: grid;
+      grid-template-columns: minmax(310px, 29%) 1fr;
+      align-items: center;
+      gap: 4vw;
+      padding: 30px 0;
+    }
+    aside {
+      padding-left: 1vw;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(46px, 5.4vw, 94px)/1 Georgia,
+        serif;
+      letter-spacing: -0.04em;
+      margin: 15px 0;
+    }
+    h1.long {
+      font-size: clamp(38px, 4.15vw, 78px);
+    }
+    p {
+      margin: 0 0 28px;
+      color: #51544b;
+      max-width: 36ch;
+      text-wrap: pretty;
+    }
+    .field {
+      position: relative;
+    }
+    output {
+      position: absolute;
+      right: 0;
+      top: 13px;
+    }
+    #group {
+      margin-bottom: 16px;
+    }
+    .controls > label {
+      display: block;
+    }
+    .field {
+      border-top: 1px solid var(--line);
+      padding: 13px 0 10px;
+    }
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 550;
+    }
+    .dot {
+      display: inline-block;
+      background: var(--c);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    output {
+      font-size: 14px;
+      color: var(--c);
+    }
+    input {
+      margin: 6px 0 0;
+      width: 100%;
+      accent-color: var(--c);
+      cursor: ew-resize;
+      display: block;
+      height: 22px;
+    }
+    figure {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      position: relative;
+      align-self: stretch;
+      background: radial-gradient(#d8d8ce 0.75px, transparent 1px) center/18px
+        18px;
+    }
+    #art {
+      display: block;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      max-height: 850px;
+      overflow: visible;
+    }
+    svg text {
+      fill: var(--ink);
+      font:
+        18px 'Helvetica Neue',
+        Arial,
+        sans-serif;
+      paint-order: stroke;
+      stroke: var(--paper);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+    svg .caption {
+      font: 13px monospace;
+      letter-spacing: 1px;
+      fill: var(--muted);
+    }
+    svg .name {
+      font:
+        26px Georgia,
+        serif;
+    }
+    [role='button'] {
+      cursor: pointer;
+      outline: none;
+    }
+    [role='button']:is(:hover, :focus-visible) .hit {
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-dasharray: 4 4;
+    }
+    nav {
+      gap: 2.4vw;
+    }
+    nav button {
+      color: var(--muted);
+      font-size: 15px;
+      position: relative;
+    }
+    nav button[aria-current] {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    nav button[aria-current]:before {
+      content: '';
+      position: absolute;
+      top: -20px;
+      background: currentColor;
+      height: 3px;
+      width: 100%;
+      left: 0;
+    }
+    .arrow {
+      border-radius: 50%;
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+    }
+    .arrow:hover,
+    .arrow:last-child {
+      background: var(--ink);
+      color: white;
+    }
+    .arrow:last-child:hover {
+      background: #505449;
+    }
+    #visit {
+      font: 14px monospace;
+      min-height: 36px;
+    }
+    select {
+      border-bottom: 1px solid;
+      padding: 6px 0;
+      font-size: 17px;
+      max-width: 100%;
+    }
+    h2 {
+      font-size: 32px;
+      line-height: 1.14;
+    }
+    #detail {
+      margin-top: 22px;
+    }
+    .flow {
+      stroke-dasharray: 2 24;
+      animation: travel 3s linear infinite;
+    }
+    @keyframes travel {
+      to {
+        stroke-dashoffset: -104;
+      }
+    }
+    @media (max-width: 850px) {
+      header,
+      footer {
+        height: 62px;
+      }
+      .brand {
+        font-size: 17px;
+      }
+      .tools {
+        gap: 8px;
+      }
+      .tools button {
+        font-size: 19px;
+      }
+      #visit {
+        font-size: 12px;
+      }
+      .brand {
+        gap: 5px;
+        font-size: 15px;
+      }
+      article {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 12px 0 18px;
+      }
+      aside {
+        display: contents;
+      }
+      svg text {
+        font-size: 24px;
+      }
+      svg .caption {
+        font-size: 19px;
+        letter-spacing: 0;
+      }
+      svg .name {
+        font-size: 29px;
+      }
+      .intro,
+      .controls {
+        width: 100%;
+      }
+      h1,
+      h1.long {
+        font-size: 36px;
+        margin: 4px 0;
+      }
+      p {
+        font-size: 14px;
+        margin: 0;
+        max-width: none;
+      }
+      figure {
+        order: 1;
+        min-height: 285px;
+        flex: 1;
+      }
+      .controls {
+        order: 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 18px;
+      }
+      .field {
+        padding: 9px 0 5px;
+        font-size: 14px;
+      }
+      output {
+        font-size: 12px;
+      }
+      #detail {
+        grid-column: 1/-1;
+        margin-top: 10px;
+      }
+      h2 {
+        font-size: 25px;
+        margin: 8px 0;
+      }
+      footer small,
+      .tools span {
+        display: none;
+      }
+      nav button {
+        font-size: 0;
+        min-width: 34px;
+      }
+      nav button:after {
+        content: attr(data-n);
+        font: 14px monospace;
+      }
+      nav button[aria-current]:before {
+        top: -10px;
+      }
+      .arrow {
+        width: 42px;
+        height: 42px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .flow {
+        animation: none;
+      }
+    }
+  </style>
+  <div id="page">
+    <header>
+      <div class="brand">
+        <svg
+          width="36"
+          height="36"
+          viewBox="-18 -18 36 36"
+          aria-hidden="true"
+          id="mark"
+        ></svg
+        >Common Ground
+      </div>
+      <div class="tools">
+        <select id="visit" aria-label="Selected café visit"></select>
+        <button
+          id="reset"
+          aria-label="Reset all visits"
+          title="Reset all visits"
+        >
+          ↺ <span>Reset</span>
+        </button>
+        <button
+          id="full"
+          aria-label="Toggle fullscreen"
+          title="Toggle fullscreen"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          >
+            <path d="M1 7V1H7M13 1H19V7M19 13V19H13M7 19H1V13" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <article>
+        <aside>
+          <div class="intro" aria-live="polite">
+            <small id="index"></small>
+            <h1></h1>
+            <p id="hint"></p>
+          </div>
+          <div class="controls"></div>
+        </aside>
+        <figure>
+          <svg
+            id="art"
+            viewBox="0 0 760 600"
+            aria-label="Interactive café visit graph"
+          ></svg>
+        </figure>
+      </article>
+    </main>
+    <footer>
+      <small>Fictional café visits</small>
+      <nav aria-label="Graph views"></nav>
+      <div class="row">
+        <button class="arrow" aria-label="Previous view">←</button
+        ><button class="arrow" aria-label="Next view">→</button>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const $ = (s) => document.querySelector(s)
+    const dimensions = [
+      ['Who', 'people', 6, '#354dc0', 'person'],
+      ['What', 'cups', 10, '#c0431d', 'cup'],
+      ['Where', 'km', 8, '#12745b', 'km'],
+      ['When', 'min', 90, '#854699', 'min'],
+    ]
+    const titles = ['Things', 'Relationships', 'Observations', 'Patterns']
+    const hints = [
+      'Pick a thing to put it at the center. Adjust group size, cups, distance from home or time spent.',
+      'Follow the coffee from café to table. Pick a thread to explore another visit.',
+      'Pick a moment on the timeline. Edit the visit and watch its fingerprint change.',
+      'Compare visits. What changes together, and what might explain it?',
+    ]
+    // Party size includes James. Distance is measured from home.
+    const sample = [
+      [2, 2, 3, 35],
+      [1, 1, 1, 10],
+      [3, 5, 3, 55],
+      [1, 2, 6, 20],
+      [4, 6, 1, 65],
+      [2, 3, 6, 45],
+      [1, 1, 3, 15],
+      [3, 3, 1, 50],
+    ]
+    const dates = [
+      'Mon 08:15',
+      'Tue 09:00',
+      'Wed 11:30',
+      'Thu 08:45',
+      'Fri 12:10',
+      'Sat 10:30',
+      'Sun 09:15',
+      'Sun 14:00',
+    ]
+    const num = (n) => String(n + 1).padStart(2, '0')
+    const unit = (d, v) => v + ' ' + dimensions[d][v === 1 ? 4 : 1]
+    const color = (d) => dimensions[d][3]
+    let visits = structuredClone(sample),
+      selected = 0,
+      view = 0,
+      center = 0,
+      group = 0,
+      metric = 3
+    const cafe = (km) =>
+      ['Elm', 'Oak', 'Pine', 'Birch', 'Ash', 'Fig', 'Maple', 'Ivy'][km - 1] +
+      ' Café'
+    const party = (n) => (n === 1 ? 'James' : 'James + ' + (n - 1))
+    const art = $('#art')
+    function text(x, y, value, cls = '', anchor = 'middle') {
+      return `<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${value}</text>`
+    }
+    function target(id, label, content) {
+      return `<g role="button" tabindex="0" data-id="${id}" aria-label="${label}">${content}</g>`
+    }
+    function flower(d, r) {
+      const count = [32, 22, 18, 28][d],
+        thin = [0.38, 0.58, 0.7, 0.22][d]
+      return (
+        `<g stroke="${color(d)}" fill="none" stroke-width="1.15">` +
+        Array.from(
+          { length: count },
+          (_, i) =>
+            `<ellipse rx="${r}" ry="${r * thin}" transform="rotate(${(180 * i) / count})"/>`,
+        ).join('') +
+        '</g>'
+      )
+    }
+    $('#mark').innerHTML = flower(0, 16)
+    function things() {
+      const v = visits[selected]
+      const names = [party(v[0]), 'Coffee', cafe(v[2]), dates[selected]]
+      const positions = [
+        [365, 275],
+        [105, 283],
+        [606, 105],
+        [606, 435],
+      ]
+      let lines = '',
+        nodes = ''
+      positions.forEach(([x, y], i) => {
+        const d = (center + i) % 4
+        const r =
+          (i ? 46 : 91) + (i ? 33 : 45) * Math.sqrt(v[d] / dimensions[d][2])
+        if (i)
+          lines += `<path d="M365 275 L${x} ${y}" stroke="#76796d" stroke-width="${1 + (4 * v[d]) / dimensions[d][2]}" stroke-dasharray="2 6"/>`
+        nodes += target(
+          d,
+          'Center on ' + names[d] + ', ' + unit(d, v[d]),
+          `
+      <g transform="translate(${x} ${y})" color="${color(d)}">
+      <circle class="hit" fill="var(--paper)" r="${r + 10}"/>
+      ${flower(d, r)}
+      ${text(0, r + 42, names[d], 'name')}
+      ${text(0, r + 66, dimensions[d][0].toUpperCase() + ' · ' + unit(d, v[d]), 'caption')}
+      </g>`,
+        )
+      })
+      return lines + nodes
+    }
+    function flows() {
+      let s =
+        text(115, 48, 'WHERE · FROM', 'caption') +
+        text(645, 48, 'WHO · TO', 'caption')
+      visits.forEach(([n, c, km, m], i) => {
+        const y = 100 + 56 * i,
+          active = i === selected
+        const path = `M210 ${y} C340 ${y - km * 6} 420 ${y + km * 6} 550 ${y}`
+        s += target(
+          i,
+          `Visit ${i + 1}, ${cafe(km)} to ${party(n)}, ${unit(1, c)}`,
+          `
+      <rect class="hit" x="25" y="${y - 26}" width="710" height="52" rx="8" fill="${active ? '#ebeae0' : 'transparent'}"/>
+      ${text(115, y + 6, cafe(km))}${text(645, y + 6, party(n))}
+      <path d="${path}" fill="none" stroke="${color(1)}" stroke-linecap="round" opacity="${active ? 1 : 0.45}" stroke-width="${4 + 3 * c}"/>
+      ${active ? `<path d="${path}" class="flow" style="animation-duration:${1 + m / 15}s" stroke="white" stroke-width="4" fill="none"/>` : ''}
+      ${text(380, y + 6, unit(1, c))} ${text(560, y + 6, '→')}`,
+        )
+      })
+      return (
+        s +
+        text(
+          380,
+          565,
+          'WIDER = MORE CUPS   ·   SLOWER = LONGER VISIT',
+          'caption',
+        )
+      )
+    }
+    function timeline() {
+      const v = visits[selected]
+      let s = text(380, 51, dates[selected] + '  ·  ' + unit(3, v[3]), 'name')
+      dimensions.forEach(([label, , max, c], d) => {
+        const r = 39 + d * 31,
+          length = 2 * Math.PI * r
+        s += `<circle cx="380" cy="230" r="${r}" fill="none" stroke="#e6e6db" stroke-width="19"/>
+      <circle cx="380" cy="230" r="${r}" fill="none" stroke="${c}" stroke-width="19" stroke-dasharray="${(length * v[d]) / max} ${length}" transform="rotate(-90 380 230)"/>`
+      })
+      s += text(
+        380,
+        410,
+        party(v[0]) +
+          ' · ' +
+          unit(1, v[1]) +
+          ' · ' +
+          cafe(v[2]) +
+          ' · ' +
+          unit(2, v[2]),
+      )
+      visits.forEach((values, i) => {
+        const x = 93 + i * 82
+        let bars = ''
+        values.forEach((value, d) => {
+          const h = (85 * value) / dimensions[d][2]
+          bars += `<rect x="${x - 23 + d * 12}" y="${540 - h}" width="9" height="${h}" fill="${color(d)}"/>`
+        })
+        s += target(
+          i,
+          'Select ' + dates[i],
+          `<rect class="hit" x="${x - 37}" y="438" width="74" height="154" rx="6" fill="${i === selected ? '#e6e6db' : 'transparent'}"/>${bars}${text(x, 571, dates[i].slice(0, 3))}`,
+        )
+      })
+      return s
+    }
+    function patterns() {
+      const mean = (rows) =>
+        rows.reduce((sum, v) => sum + v[metric], 0) / rows.length
+      const levels = [...new Set(visits.map((v) => v[group]))].sort(
+        (a, b) => a - b,
+      )
+      let s = text(
+        380,
+        45,
+        'AVERAGE ' + dimensions[metric][1].toUpperCase() + ' PER VISIT',
+        'caption',
+      )
+      const step = 460 / levels.length
+      levels.forEach((level, i) => {
+        const rows = visits.filter((v) => v[group] === level)
+        const y = 80 + step * (i + 0.5),
+          w = (390 * mean(rows)) / dimensions[metric][2]
+        s +=
+          text(138, y + 6, unit(group, level), '', 'end') +
+          `<rect x="160" y="${y - 13}" height="26" width="${w}" fill="${color(metric)}"/>` +
+          text(175 + w, y + 6, +mean(rows).toFixed(1), '', 'start')
+        let k = 0
+        visits.forEach((v, j) => {
+          if (v[group] !== level) return
+          const x = 635 + (k % 4) * 32,
+            cy = y + (Math.floor(k++ / 4) - (rows.length > 4 ? 0.5 : 0)) * 32
+          s += target(
+            j,
+            'Inspect ' + dates[j],
+            `<circle class="hit" cx="${x}" cy="${cy}" r="15" fill="var(--paper)"/>
+        <circle cx="${x}" cy="${cy}" r="${selected === j ? 12 : 7}" fill="${color(group)}"/>`,
+          )
+        })
+      })
+      const v = visits[selected]
+      $('#detail').innerHTML =
+        `<small>Visit ${num(selected)} · ${dates[selected]}</small>
+    <h2>${unit(group, v[group])} · ${unit(metric, v[metric])}</h2>
+    <p>Each dot is one visit. Pick one to inspect it, then return to Observations to edit it.</p>
+    <button id="edit">Edit this visit →</button>`
+      $('#edit').onclick = () => go(2)
+      return (
+        s +
+        text(
+          380,
+          578,
+          'GROUPED BY ' + dimensions[group][1].toUpperCase(),
+          'caption',
+        )
+      )
+    }
+    function draw() {
+      $('#visit').value = selected
+      const focus = document.activeElement.closest('[data-id]')?.dataset.id
+      art.innerHTML = [things, flows, timeline, patterns][view]()
+      if (focus != null)
+        art
+          .querySelector(`[data-id="${focus}"]`)
+          ?.focus({ preventScroll: true })
+      document.querySelectorAll('.field input').forEach((el, d) => {
+        el.value = visits[selected][d]
+        el.nextElementSibling.value = unit(d, +el.value)
+        el.setAttribute('aria-valuetext', unit(d, +el.value))
+      })
+    }
+    function controls() {
+      const panel = $('.controls')
+      if (view === 3) {
+        const select = (title, key, value) =>
+          `<label><small>${title}</small><br><select id="${key}">${dimensions
+            .map(
+              ([name, unit], d) =>
+                `<option value="${d}" ${d === value ? 'selected' : ''}>${name} · ${unit}</option>`,
+            )
+            .join('')}</select></label>`
+        panel.innerHTML =
+          select('Group by', 'group', group) +
+          select('Average', 'metric', metric) +
+          '<div id="detail" aria-live="polite"></div>'
+        $('#group').onchange = (e) => {
+          if (+e.target.value === metric) metric = group
+          group = +e.target.value
+          $('#metric').value = metric
+          draw()
+        }
+        $('#metric').onchange = (e) => {
+          if (+e.target.value === group) group = metric
+          metric = +e.target.value
+          $('#group').value = group
+          draw()
+        }
+        return
+      }
+      panel.innerHTML = dimensions
+        .map(
+          ([name, , max, c], d) => `
+    <div class="field" style="--c:${c}">
+      <label for="v${d}"><i class="dot"></i>${name}</label>
+      <input type="range" id="v${d}" min="1" max="${max}">
+      <output for="v${d}"></output>
+    </div>`,
+        )
+        .join('')
+      panel.querySelectorAll('input').forEach(
+        (el, d) =>
+          (el.oninput = () => {
+            visits[selected][d] = +el.value
+            draw()
+          }),
+      )
+    }
+    function go(n) {
+      const dir = Math.sign(n - view)
+      view = (n + 4) % 4
+      $('h1').textContent = titles[view]
+      $('h1').className = view === 1 || view === 2 ? 'long' : ''
+      $('#index').textContent = 'Study ' + num(view) + ' / 04'
+      $('#hint').textContent = hints[view]
+      document.querySelectorAll('nav button').forEach((b, i) => {
+        if (i === view) b.setAttribute('aria-current', 'step')
+        else b.removeAttribute('aria-current')
+      })
+      controls()
+      draw()
+      $('main').scrollTop = 0
+      if (dir && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        $('article').animate(
+          [
+            { transform: 'translateX(' + dir * 22 + '%)', opacity: 0 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 350, easing: 'cubic-bezier(.18,.75,.2,1)' },
+        )
+    }
+    $('nav').innerHTML = titles
+      .map(
+        (title, i) =>
+          `<button data-n="${num(i)}" aria-label="${title}">${title}</button>`,
+      )
+      .join('')
+    document
+      .querySelectorAll('nav button')
+      .forEach((b, i) => (b.onclick = () => go(i)))
+    document
+      .querySelectorAll('.arrow')
+      .forEach((b, i) => (b.onclick = () => go(view + (i ? 1 : -1))))
+    $('#visit').innerHTML = dates
+      .map((date, i) => `<option value="${i}">Visit ${num(i)}</option>`)
+      .join('')
+    $('#visit').onchange = (e) => {
+      selected = +e.target.value
+      draw()
+    }
+    $('#reset').onclick = () => {
+      visits = structuredClone(sample)
+      selected = center = group = 0
+      metric = 3
+      go(view)
+    }
+    if (!document.fullscreenEnabled) $('#full').style.display = 'none'
+    $('#full').onclick = () =>
+      document.fullscreenElement
+        ? document.exitFullscreen()
+        : document.documentElement.requestFullscreen()
+    art.onclick = (e) => {
+      const hit = e.target.closest('[data-id]')
+      if (!hit) return
+      if (view === 0) center = +hit.dataset.id
+      else selected = +hit.dataset.id
+      draw()
+    }
+    document.onkeydown = (e) => {
+      if (
+        e.target.matches('input,select') ||
+        e.altKey ||
+        e.metaKey ||
+        e.ctrlKey
+      )
+        return
+      if (e.key === 'ArrowRight') go(view + 1)
+      if (e.key === 'ArrowLeft') go(view - 1)
+      if (e.target.matches('[data-id]') && ['Enter', ' '].includes(e.key)) {
+        e.preventDefault()
+        art.onclick(e)
+      }
+    }
+    let start
+    $('main').addEventListener('touchstart', (e) => {
+      start =
+        e.target.matches('input,select') || e.touches.length !== 1
+          ? null
+          : e.touches[0]
+    })
+    $('main').addEventListener('touchend', (e) => {
+      if (!start) return
+      const dx = start.clientX - e.changedTouches[0].clientX
+      if (
+        Math.abs(dx) > 55 &&
+        Math.abs(dx) > 2 * Math.abs(start.clientY - e.changedTouches[0].clientY)
+      )
+        go(view + Math.sign(dx))
+      start = null
+    })
+    go(0)
+  </script>
+</html>
