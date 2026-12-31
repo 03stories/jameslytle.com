@@ -36,7 +36,36 @@ canvas { width:78px; display:block; margin:0 auto 7px; image-rendering:pixelated
 #tasks button:hover,select:hover { border-color:#888 }
 #tasks [aria-pressed=true] { border-color:var(--orange); box-shadow:inset 0 0 0 1px var(--orange); background:#fff4eb }
 #tasks [aria-pressed=true]::after { content:'✓'; position:absolute; top:8px; right:9px; color:#b33610; font-weight:700 }
-#config { align-items:end }
+.session { display:grid; grid-template-columns:1fr 1fr; gap:24px }
+.session h3,#baseTitle { margin:0 0 6px; font-size:.95rem; font-weight:550 }
+.session [role=group] { display:flex; gap:5px }
+.session button { flex:1; background:white; border:1px solid var(--rule); border-radius:6px; font-size:.9rem; padding:10px 0 }
+.session button:hover { border-color:#888 }
+.session [aria-pressed=true] { background:#fff4eb; border-color:var(--orange); box-shadow:inset 0 0 0 1px var(--orange) }
+.session p { font-size:.86rem; margin:7px 0; color:var(--muted) }
+#details summary,#reset { cursor:pointer; font-size:.86rem; font-weight:500; padding:6px 0; width:fit-content; border:0 }
+#custom,#reset { color:#a5350e }
+#reset { text-decoration:underline; text-underline-offset:3px }
+#baseTitle { margin-top:10px }
+#config { align-items:end; margin-top:6px }
+.reuseField { flex:1; min-width:0; position:relative }
+.reuseLabel { display:flex; align-items:center; gap:4px }
+.reuseLabel label { flex:initial }
+#reuseHelp { width:24px; height:24px; margin:-3px 0; font-size:.78rem; color:var(--muted); border:1px solid var(--rule); border-radius:50%; background:white }
+#reuseHelp:hover { color:#b4350c; border-color:currentColor }
+#reuseTip { position:absolute; bottom:100%; right:0; z-index:3; width:min(310px,90vw); background:var(--ink); color:white; border-radius:7px; padding:14px; font-size:.84rem; box-shadow:0 4px 16px #0002 }
+#reuseTip.below { top:100%; bottom:auto }
+#reuseTip p { margin-top:7px }
+@media(max-width:900px) { #reuseTip { left:0; right:auto } }
+#config input { display:block; width:100%; margin-top:5px }
+#details table { width:100%; border-collapse:collapse; margin-top:14px; font-size:.88rem; font-variant-numeric:tabular-nums }
+#details :is(td,th) { padding:5px 0; text-align:right; font-weight:400 }
+#details th:first-child { text-align:left }
+#details thead { color:var(--muted); border-bottom:1px solid var(--rule) }
+#details :is(.lengthMath,.intensityMath) { text-align:center; background:#f1f1ec }
+#details th:nth-child(3),#details th:nth-child(4) { text-align:center }
+#details :is(td,th):nth-child(2) { padding-right:12px }
+#details td:last-child { font-weight:600 }
 label { flex:1; min-width:0; font-size:.84rem; color:var(--muted) }
 select,input {
   border:1px solid var(--rule); border-radius:5px; background:white;
@@ -46,8 +75,12 @@ select {
   appearance:none; padding-right:29px;
   background: white url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23595a54' stroke-width='1.4'/%3E%3C/svg%3E") right 10px center no-repeat;
 }
-label select { display:block; margin-top:5px; width:100% }
-#budget,#summary,#note,footer,small,.headings { font-size:.825rem; color:var(--muted) }
+label select, #cached { display:block; margin-top:5px; width:100% }
+#validation { font-size:.84rem; margin-top:6px; color:#a5350e }
+#details td,.version b,.single b { overflow-wrap:anywhere }
+#usage { font-size:.86rem; font-variant-numeric:tabular-nums; margin:5px 0 }
+#scope { margin-top:8px }
+#scope,#budget,#summary,#note,footer,small,.headings { font-size:.825rem; color:var(--muted) }
 #budget { margin-top:9px }
 #views { display:flex; border-radius:6px; padding:3px; background:#ebebe6 }
 #views button { font-size:.88rem; padding:6px 15px; border-radius:4px }
@@ -121,9 +154,15 @@ form { float:right }
   #tasks button { font-size:.83rem; line-height:1.2; padding:13px 4px 11px; display:flex; align-items:center; flex-direction:column; text-wrap:balance }
   canvas { width:52px; max-width:100% }
   #tasks [aria-pressed=true]::after { top:1px; right:3px }
+  .session { grid-template-columns:1fr; gap:12px }
+  .session button,.session p { font-size:.82rem }
   #config { gap:9px }
+  #config input { padding-right:4px }
+  #details table { font-size:.75rem }
+  #details :is(th,td):nth-child(2) { padding-right:4px }
+  #details thead th { max-width:68px }
   select,input { font-size:.8rem; padding:10px 22px 10px 6px; background-position:right 5px center }
-  #budget,#summary,#note,footer,label { font-size:.77rem }
+  #usage,#scope,#budget,#summary,#note,footer,label { font-size:.77rem }
   .toolbar { align-items:stretch; flex-direction:column; gap:9px }
   #views button { flex:auto; padding:8px 3px }
   .line,.single { grid-template-columns:minmax(0,1fr) auto; row-gap:2px }
