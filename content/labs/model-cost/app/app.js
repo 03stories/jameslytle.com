@@ -25,24 +25,6 @@ function picture(rows) {
 }
 
 const tasks = [
-  ['Email reply', 500, 150, 0, [
-    '       kkkk','      kwwwwk','    kkwwwwwwkk','   kowwggggwwok',
-    '  kowwwwwwwwwwok',' kwwwggggggggwwwk','kykwwwwwwwwwwwwkyk','kyykwggggggwwwkyyk',
-    'kyyykwwwwwwwwkyyyk','kyyyykwwwwwwkyyyyk','kyyyyykkkkkkyyyyyk','kyyykokyyyykokyyyk',
-    'kyykooyyyyyyookyyk','kykooyyyyyyyyookyk','kkooooooooooooookk',' kkkkkkkkkkkkkkkk','  ssssssssssssssss']],
-  ['Meeting notes', 5000, 500, 0, [
-    '   kkkkkkkkkkk','  kwwwwwwwwwkgk','  kwbbbbbbbwkggk','  kwwwwwwwwwkkkkk',
-    '  kwggggggggwwwgk','  kwwwwwwwwwwwwgk  kk','  kwgggggggwwwwgk krrk',
-    '  kwwwwwwwwwwwwgkkyyrk','  kwggggggwwwwwgkyyok','  kwwwwwwwwwwwwkyyok',
-    '  kwggggggggwwkyyokk','  kwwwwwwwwwwkyyokgk','  kwgggggwwwkwwokwgk',
-    '  kwwwwwwwwkkwkkwwgk','  kggggggggkkggggggk','   kkkkkkkkkkkkkkkk','    ssssssssssssssss']],
-  ['Sales report', 10000, 2000, 0, [
-    '               kkkkk','               ktttk','                kttk','             kkktktk',
-    '            kttkk kk','        kk ktdk','       kttktdk kkkkk','      ktkktdk  krrrk',
-    '    kktk  kk   krrrk','   ktdk  kkkkk krrrk','  ktdk   kyyyk krrrk',
-    '  kkk    kyyyk krrrk','   kkkkk kyyyk krrrk','   kbbbk kyyyk krrrk',
-    '   kbbbk kyyyk krrrk','   kBBBk koook koook',
-    ' kkkkkkkkkkkkkkkkkkkk','  ssssssssssssssssssss']],
   ['Web app concept', 20000, 8000, 0, [
     '   kkkkkkkkkkkkkkkkkk','  kggggggggggggggggggk','  kgkkkkkkkkkkkkkkkkgk',
     '  kgkrrryyyyyyyyyyykgk','  kgkkkkkkkkkkkkkkkkgk','  kgkbbbbbbbbbbbbbbkgk',
@@ -56,6 +38,34 @@ const tasks = [
     ' koookkkkkkkkkkkkkkkkkk',' kookyyyyyyyyyyyyyyyyyk',' kookywwwwyyyyyyyyyyyok',
     ' kookyyyyyyyyyyyyyyyok',' kokyyyyyyyyyyyyyyyyok',' kokyyyyyyyyyyyyyyyok',
     ' kokyyyyyyyyyyyyyyyok',' kkoyyyyyyyyyyyyyyok',' koooooooooooooooook','  kkkkkkkkkkkkkkkkk','   sssssssssssssssss']],
+  ['Code review', 80000, 2000, 50, [
+    '  kkkkkkkkkkkkkk',' kggggggggggggggk',' kkkkkkkkkkkkkkkk',' kwbbwbbbbwwwwwwk',
+    ' kwwwggggwwkkkkkwk',' kwbbwwwwkkbbwwwkk',' kwwwwwwkbwwwwwwbwk',' kwgggggkbwwwwwbwbk',
+    ' kwwwwwwkbwwwwbwwbk',' kwbbbbwkbwwwwwwwbk',' kwwwwwwgkkbbbbbkk',' kgggggggggkkkkkkk',
+    '  kkkkkkkkkkkkkkkrk','                 krk','                  krk','                   k','  sssssssssssssssssss']],
+  ['Business plan', 20000, 20000, 0, [
+    '       kkkkkkk','      kgggggggk','      kgkkkkkgk','  kkkkkkkkkkkkkkkkk',
+    ' koooooooooooooooook',' kooyyyyyyyyyyyyyook',' koooooooooooooooook',' koooooooooooooooook',
+    ' koooooookkkoooooook',' kkkkkkkkyyykkkkkkkk',' krroooookkkooooorrk',' krrooooooooooooorrk',
+    ' krrooooooooooooorrk',' krrrrrrrrrrrrrrrrrk','  kkkkkkkkkkkkkkkkk','   sssssssssssssssss']],
+  ['Slide deck', 10000, 4000, 25, [
+    '         kk',' kkkkkkkkkkkkkkkkkk',' kggggggggggggggggk',' kkkkkkkkkkkkkkkkkk',
+    '  kwwwwwwwwwwwwwwk','  kwwbbbwwwkkkkwwk','  kwbbbbwwwwwwwwwk','  kwbbbbrrwggggwwk',
+    '  kwbbbbrrwwwwwwwk','  kwwbbrrwwggggwwk','  kwwwwwwwwwwwwwwk',' kkkkkkkkkkkkkkkkkk',
+    ' kggggggggggggggggk',' kkkkkkkkkkkkkkkkkk','        kkkk','       kk  kk','      kk    kk','    ssssssssssss']],
+  ['Sales report', 10000, 2000, 0, [
+    '               kkkkk','               ktttk','                kttk','             kkktktk',
+    '            kttkk kk','        kk ktdk','       kttktdk kkkkk','      ktkktdk  krrrk',
+    '    kktk  kk   krrrk','   ktdk  kkkkk krrrk','  ktdk   kyyyk krrrk',
+    '  kkk    kyyyk krrrk','   kkkkk kyyyk krrrk','   kbbbk kyyyk krrrk',
+    '   kbbbk kyyyk krrrk','   kBBBk koook koook',
+    ' kkkkkkkkkkkkkkkkkkkk','  ssssssssssssssssssss']],
+  ['Meeting notes', 5000, 500, 0, [
+    '   kkkkkkkkkkk','  kwwwwwwwwwkgk','  kwbbbbbbbwkggk','  kwwwwwwwwwkkkkk',
+    '  kwggggggggwwwgk','  kwwwwwwwwwwwwgk  kk','  kwgggggggwwwwgk krrk',
+    '  kwwwwwwwwwwwwgkkyyrk','  kwggggggwwwwwgkyyok','  kwwwwwwwwwwwwkyyok',
+    '  kwggggggggwwkyyokk','  kwwwwwwwwwwkyyokgk','  kwgggggwwwkwwokwgk',
+    '  kwwwwwwwwkkwkkwwgk','  kggggggggkkggggggk','   kkkkkkkkkkkkkkkk','    ssssssssssssssss']],
   ['Support chat', 2000, 500, 75, [
     '  kkkkkkkkkkkkk',' kbbbbbbbbbbbbbk','kbbbbbbbbbbbbbbbk','kbbbbbbbbbbbbbbbk',
     'kbbwwbbwwbbwwbbbk','kbbwwbbwwbbwwbbbk','kbbbbbbbbbbbbbbbkkk','kbbbbbbbbbbbbbbbkyyk',
@@ -66,55 +76,131 @@ const tasks = [
     'kyyywwyyyyyyyyyyookk','kkywyyyyyyyyyykkook','korkyyyyyyyykkooook','korrkkyyyykkooooook',
     'koorrrokkkooooooook','koooorrrkokoooooook','koooooookoooooooook','koyyooookoooooookkk',
     ' kkoyyookooooookk','   kkyoookoookk','     kkkokokk','        kkk','  sssssssssssssss']],
-  ['Slide deck', 10000, 4000, 25, [
-    '         kk',' kkkkkkkkkkkkkkkkkk',' kggggggggggggggggk',' kkkkkkkkkkkkkkkkkk',
-    '  kwwwwwwwwwwwwwwk','  kwwbbbwwwkkkkwwk','  kwbbbbwwwwwwwwwk','  kwbbbbrrwggggwwk',
-    '  kwbbbbrrwwwwwwwk','  kwwbbrrwwggggwwk','  kwwwwwwwwwwwwwwk',' kkkkkkkkkkkkkkkkkk',
-    ' kggggggggggggggggk',' kkkkkkkkkkkkkkkkkk','        kkkk','       kk  kk','      kk    kk','    ssssssssssss']],
-  ['Code review', 80000, 2000, 50, [
-    '  kkkkkkkkkkkkkk',' kggggggggggggggk',' kkkkkkkkkkkkkkkk',' kwbbwbbbbwwwwwwk',
-    ' kwwwggggwwkkkkkwk',' kwbbwwwwkkbbwwwkk',' kwwwwwwkbwwwwwwbwk',' kwgggggkbwwwwwbwbk',
-    ' kwwwwwwkbwwwwbwwbk',' kwbbbbwkbwwwwwwwbk',' kwwwwwwgkkbbbbbkk',' kgggggggggkkkkkkk',
-    '  kkkkkkkkkkkkkkkrk','                 krk','                  krk','                   k','  sssssssssssssssssss']],
-  ['Business plan', 20000, 20000, 0, [
-    '       kkkkkkk','      kgggggggk','      kgkkkkkgk','  kkkkkkkkkkkkkkkkk',
-    ' koooooooooooooooook',' kooyyyyyyyyyyyyyook',' koooooooooooooooook',' koooooooooooooooook',
-    ' koooooookkkoooooook',' kkkkkkkkyyykkkkkkkk',' krroooookkkooooorrk',' krrooooooooooooorrk',
-    ' krrooooooooooooorrk',' krrrrrrrrrrrrrrrrrk','  kkkkkkkkkkkkkkkkk','   sssssssssssssssss']]
+  ['Email reply', 500, 150, 0, [
+    '       kkkk','      kwwwwk','    kkwwwwwwkk','   kowwggggwwok',
+    '  kowwwwwwwwwwok',' kwwwggggggggwwwk','kykwwwwwwwwwwwwkyk','kyykwggggggwwwkyyk',
+    'kyyykwwwwwwwwkyyyk','kyyyykwwwwwwkyyyyk','kyyyyykkkkkkyyyyyk','kyyykokyyyykokyyyk',
+    'kyykooyyyyyyookyyk','kykooyyyyyyyyookyk','kkooooooooooooookk',' kkkkkkkkkkkkkkkk','  ssssssssssssssss']]
 ]
 
-const fields = ['input','output','cached','quantity'].map(byId)
-const options = [
-  {500:'Short email', 2000:'Project brief', 5000:'Transcript', 10000:'Report', 20000:'Project files', 80000:'Document library'},
-  {150:'Quick reply', 500:'One page', 2000:'Short report', 4000:'Detailed brief', 8000:'Prototype code', 20000:'Full draft & edits'},
-  {0:'None', 25:'Instructions', 50:'Shared context', 75:'Mostly shared', 100:'Same prompt'},
-  {1:'One task', 10:'Small team', 100:'Department', 1000:'Company', 10000:'Large rollout'}
-]
 const number = n => n.toLocaleString('en-US')
-fields.forEach((field,i) => {
-  for (const [value,label] of Object.entries(options[i])) {
-    field.add(new Option(label + ' · ' + number(+value) + (i===2?'%':''), value))
-  }
-  field.onchange = () => { updateTask(); render() }
+// The fourth task value is an optional warm-cache example. Start with no discount.
+const reuseReasons = {
+  'Web app concept': 'The brief and code may change with every revision. Raise this if you send the same project files each time.',
+  'Research brief': 'This assumes the same source documents appear at the start of repeated requests.',
+  'Code review': 'This assumes several requests start with the same code and review instructions.',
+  'Business plan': 'This assumes fresh business details and changing drafts.',
+  'Slide deck': 'This assumes a shared outline or template across slides.',
+  'Sales report': 'This assumes a new dataset for each report.',
+  'Meeting notes': 'This assumes a fresh transcript for each meeting.',
+  'Support chat': 'This assumes most requests start with the same instructions and support documentation.',
+  'Product copy': 'This assumes a shared brand guide across products.',
+  'Email reply': 'This assumes a different email thread for each reply.'
+}
+const reuseHelp = byId('reuseHelp')
+const reuseTip = byId('reuseTip')
+const reuseField = reuseHelp.closest(".reuseField")
+let pinned = false
+function showReuseTip() {
+  reuseTip.hidden = false
+  const field = reuseField.getBoundingClientRect()
+  reuseTip.classList.toggle('below', field.top < reuseTip.offsetHeight + 8 && innerHeight - field.bottom > field.top)
+}
+function hideReuseTip() {
+  pinned = false
+  reuseTip.hidden = true
+}
+reuseHelp.onpointerenter = event => {
+  if (event.pointerType === 'mouse') showReuseTip()
+}
+reuseHelp.onfocus = showReuseTip
+reuseHelp.onclick = () => {
+  pinned = !pinned
+  if (pinned) showReuseTip()
+  else hideReuseTip()
+}
+reuseHelp.onblur = hideReuseTip
+reuseField.onpointerleave = () => {
+  if (!pinned && document.activeElement !== reuseHelp) hideReuseTip()
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') hideReuseTip()
 })
-tasks.forEach(([name,input,output,cached,art]) => {
+document.addEventListener('pointerdown', event => {
+  if (event.target !== reuseHelp && !reuseTip.contains(event.target)) hideReuseTip()
+})
+
+const baseFields = ['input','output','cached'].map(byId)
+const quantityField = byId('quantity')
+const duration = byId('duration')
+const intensity = byId('intensity')
+const overrides = new Map()
+let selectedTask
+
+for (const value of [0,25,50,75,100]) byId('cached').add(new Option(value+'%', value))
+for (const value of [1,10,100,1000,10000]) quantityField.add(new Option(number(value), value))
+quantityField.onchange = render
+
+function defaults() {
+  return [selectedTask[1],selectedTask[2],0]
+}
+function currentValues() {
+  return overrides.get(selectedTask) ?? defaults()
+}
+function showBase() {
+  byId('validation').hidden = true
+  const [name,,,example] = selectedTask
+  byId('reuseDefault').textContent = name + (example ? ' · ' + example + '% example' : ' · 0% by default')
+  byId('reuseReason').textContent = reuseReasons[name]
+  const values = currentValues()
+  baseFields.forEach((field,i) => { field.value = values[i] })
+  render()
+}
+for (const field of baseFields) {
+  field.oninput = () => {
+    const valid = baseFields.every(item => item.validity.valid)
+    byId('validation').hidden = valid
+    if (!valid) return
+    const values = baseFields.map(item => +item.value)
+    if (defaults().every((value,i) => value === values[i])) overrides.delete(selectedTask)
+    else overrides.set(selectedTask, values)
+    render()
+  }
+  field.onblur = () => {
+    if (!field.validity.valid) showBase()
+  }
+}
+byId('reset').onclick = () => {
+  overrides.delete(selectedTask)
+  showBase()
+}
+
+function selectButton(group, selected) {
+  for (const button of group.children) button.setAttribute('aria-pressed', button === selected)
+}
+function choice(group) {
+  return +group.querySelector('[aria-pressed=true]').value
+}
+for (const group of [duration,intensity]) {
+  selectButton(group, group.children[1])
+  for (const button of group.children) {
+    button.onclick = () => {
+      selectButton(group, button)
+      render()
+    }
+  }
+}
+tasks.forEach(task => {
+  const [name,,,,art] = task
   const button = element('button', name)
   button.prepend(picture(art))
   button.onclick = () => {
-    fields[0].value = input
-    fields[1].value = output
-    fields[2].value = cached
-    updateTask()
-    render()
+    selectedTask = task
+    selectButton(rail, button)
+    showBase()
   }
   byId('tasks').append(button)
 })
-function updateTask() {
-  tasks.forEach((task,i) => {
-    const match = fields.slice(0,3).every((field,j) => +field.value === task[j+1])
-    byId('tasks').children[i].setAttribute('aria-pressed', match)
-  })
-}
 const rail = byId('tasks')
 function syncArrows() {
   byId('back').disabled = rail.scrollLeft < 1
@@ -141,7 +227,7 @@ const groups = [
   ['meta-ai','meta',['Wonder','Spark','Ember','Spark Contributor']]
 ]
 let models = [], pairs = [], view = 0
-const scores = new Map()
+const scoresByTask = new Map(tasks.map(task => [task,new Map()]))
 const results = byId('results')
 const money = n => '$' + n.toLocaleString('en-US', {
   minimumFractionDigits:2, maximumFractionDigits:n>=1 || !n ? 2 : Math.min(9, Math.max(2, 3-Math.floor(Math.log10(n))))
@@ -246,19 +332,28 @@ function generations(price) {
     }
   }
 }
-function list(price) {
+function list(price,total) {
+  const scores = scoresByTask.get(selectedTask)
   const quality = view===2
   const query = byId('search').value.trim().toLowerCase()
   const matches = models.filter(m=>[m.vendor,vendors[m.vendor],m.name,m.id].join(' ').toLowerCase().includes(query))
-  const adjusted = m => price(m)*10/scores.get(m.id)
+  if (!quality) {
+    const prices = matches.map(price)
+    const low = Math.min(...prices)
+    const high = Math.max(...prices)
+    const range = !prices.length ? 'No matches' : low === high ? money(low) : money(low) + ' to ' + money(high)
+    byId('summary').textContent = 'USD for ' + total + ' · ' + matches.length + (matches.length === 1 ? ' model' : ' models') + ' · ' + range
+  }
+  const adjusted = m => scores.get(m.id) ? price(m)*10/scores.get(m.id) : null
+  const rank = m => scores.get(m.id) ? 0 : scores.has(m.id) ? 1 : 2
   const ordering = byId('sort').selectedIndex
   const grouped = byId('group').checked
   const vendorName = m => vendors[m.vendor] ?? m.vendor
   matches.sort((a,b) => {
     if (grouped && a.vendor!==b.vendor) return vendorName(a).localeCompare(vendorName(b))
     if (ordering===2) return a.name.localeCompare(b.name)
-    if (quality && scores.has(a.id)!==scores.has(b.id)) return scores.has(a.id)?-1:1
-    const value = m => quality && scores.has(m.id) ? adjusted(m) : price(m)
+    if (quality && rank(a)!==rank(b)) return rank(a)-rank(b)
+    const value = m => quality ? adjusted(m) ?? price(m) : price(m)
     return (value(a)-value(b))*(ordering===1?-1:1)
   })
   if (!matches.length) {
@@ -326,30 +421,51 @@ function list(price) {
   }
 }
 function render() {
-  const [input,output,percent,quantity] = fields.map(field=>+field.value)
-  const cached = input*percent/100
+  const [name] = selectedTask
+  const [baseInput,baseOutput,percent] = currentValues()
+  const quantity = +quantityField.value
+  const minutes = choice(duration)
+  const timeFactor = minutes / 30
+  const factor = choice(intensity)
+  const scale = base => Math.max(1, Math.round(base * timeFactor * factor))
+  const input = scale(baseInput)
+  const output = scale(baseOutput)
+  const cached = Math.round(input*percent/100)
   const price = m => cost(m,input,output,cached)*quantity
-  byId('budget').textContent = number(input)+' input tokens ('+number(cached)+' cached) + '+number(output)+' output tokens per task'
+
+  byId('custom').hidden = byId('reset').hidden = !overrides.has(selectedTask)
+  byId('lengthHint').textContent = 'Assumes a steady pace (' + timeFactor + '× the 30 min budget).'
+  byId('intensityHint').textContent = {
+    0.5:'Quick questions and small edits (0.5×).',
+    1:'Drafting and revising (1×).',
+    2:'Debugging or working across files (2×).'
+  }[factor]
+  byId('usage').textContent = (overrides.has(selectedTask) ? 'Custom estimate' : 'Sample estimate') + ' per session · ' + number(input) + ' input tokens' + (percent ? ' (' + percent + '% cached)' : '') + ' + ' + number(output) + ' output tokens'
+  byId('baseTitle').textContent = name + ' · Starting values for 30 min at moderate intensity'
+  for (const cell of document.querySelectorAll('.lengthMath')) cell.textContent = '× ' + timeFactor
+  for (const cell of document.querySelectorAll('.intensityMath')) cell.textContent = '× ' + factor
+  byId('baseIn').textContent = number(baseInput)
+  byId('baseOut').textContent = number(baseOutput)
+  byId('totalIn').textContent = number(input)
+  byId('totalOut').textContent = number(output)
+  byId('budget').textContent = number(cached) + ' of ' + number(input) + ' input tokens reused per session. Prices cover ' + (quantity === 1 ? 'one session.' : number(quantity) + ' sessions.')
   if (!models.length) {
     for (const id of ['summary','baselineControl','filters']) byId(id).hidden = true
     return
   }
   byId('summary').hidden = false
-  const total = quantity===1?'one task':number(quantity)+' tasks'
-  byId('summary').textContent = [
-    'USD for '+total+' · '+(byId('baseline').checked?'One scale across providers':'Separate scale per provider'),
-    'USD for '+total+' · '+models.length+' standard text rates · '+money(models.reduce((sum,m)=>sum+price(m),0))+' to run this workload on every model',
-    'Cost for '+total+' including retries. The Usable header sets all models, even hidden ones. Adjust individual rows as needed.'
-  ][view]
+  const total = quantity===1?'one session':number(quantity)+' sessions'
+  if (view === 0) byId('summary').textContent = 'USD for ' + total + (byId('baseline').checked ? '' : ' · Each provider has its own scale')
+  if (view === 2) byId('summary').textContent = name + ' · Your scores out of 10. Adjusted cost assumes equal-cost retries for ' + total + '. The header sets all models, including hidden ones.'
   byId('baselineControl').hidden = view!==0
   byId('filters').hidden = view===0
   results.replaceChildren()
   if (!view) generations(price)
-  else list(price)
+  else list(price,total)
   byId('note').textContent = [
     'Each line starts with its two newest listed versions. Change a version to compare older releases. A single bar means only one version is listed.',
-    'Standard text rates only. Image pricing and long-context surcharges are excluded.',
-    'Test scores stay in this tab until reload. Scored models sort first. No hits means there’s no usable result to price.'
+    'The range covers matching models. Turn off Group by vendor to sort across all providers.',
+    'Scores stay with this task until reload. Zero usable results gives no retry estimate.'
   ][view]
 }
 Array.from(byId('views').children).forEach((button,i)=>{
@@ -393,9 +509,5 @@ async function loadPrices() {
   render()
 }
 byId('retry').onclick = loadPrices
-const initial = rail.children[3]
-initial.click()
-if (initial.offsetLeft+initial.offsetWidth > rail.offsetLeft+rail.clientWidth) {
-  rail.scrollTo({left:initial.offsetLeft - rail.children[0].offsetLeft,behavior:'instant'})
-}
+rail.firstElementChild.click()
 loadPrices()
